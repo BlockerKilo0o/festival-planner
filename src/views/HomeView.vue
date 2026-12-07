@@ -1,10 +1,32 @@
+<script setup>
+import { useFestivalStore } from '@/stores/festival'
+
+const festival = useFestivalStore()
+</script>
+
 <template>
   <main class="home">
     <!-- Úvod -->
     <section class="hero">
       <p class="date">15. – 17. júla 2027</p>
-      <h1>Vlna Fest</h1>
+      <h1>{{ festival.name }}</h1>
       <p class="text">Festival začína čoskoro.</p>
+    </section>
+
+    <!-- Čísla -->
+    <section class="stats">
+      <div class="stat">
+        <strong>{{ festival.days.length }}</strong>
+        <span>dni</span>
+      </div>
+      <div class="stat">
+        <strong>{{ festival.stages.length }}</strong>
+        <span>stage</span>
+      </div>
+      <div class="stat">
+        <strong>{{ festival.artists.length }}</strong>
+        <span>interpretov</span>
+      </div>
     </section>
   </main>
 </template>
@@ -28,6 +50,31 @@
 }
 
 .text {
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.stat {
+  padding: 1.25rem;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.stat strong {
+  display: block;
+  font-size: 2rem;
+  color: var(--accent);
+}
+
+.stat span {
   color: var(--muted);
 }
 </style>
