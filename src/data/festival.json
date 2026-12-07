@@ -1,0 +1,104 @@
+{
+  "name": "Vlna Fest",
+  "start": "2027-07-15T16:00:00",
+  "days": [
+    { "id": "thu", "label": "Štvrtok", "date": "2027-07-15" },
+    { "id": "fri", "label": "Piatok", "date": "2027-07-16" },
+    { "id": "sat", "label": "Sobota", "date": "2027-07-17" }
+  ],
+  "stages": [
+    { "id": "main", "name": "Hlavná stage" },
+    { "id": "forest", "name": "Lesná stage" },
+    { "id": "tent", "name": "Stan" }
+  ],
+  "artists": [
+    {
+      "id": "neonove-more",
+      "name": "Neónové more",
+      "genre": "Indie",
+      "country": "SK",
+      "day": "thu",
+      "stage": "main",
+      "start": "20:00",
+      "end": "21:15",
+      "description": "Gitarový indie pop s melancholickými textami a veľkými refrénmi."
+    },
+    {
+      "id": "polnocny-expres",
+      "name": "Polnočný expres",
+      "genre": "Rock",
+      "country": "CZ",
+      "day": "thu",
+      "stage": "main",
+      "start": "22:00",
+      "end": "23:30",
+      "description": "Energický rock, ktorý sa najlepšie počúva čo najbližšie pri pódiu."
+    },
+    {
+      "id": "lisaj",
+      "name": "Lišaj",
+      "genre": "Folk",
+      "country": "SK",
+      "day": "thu",
+      "stage": "forest",
+      "start": "20:30",
+      "end": "21:30",
+      "description": "Akustický folk s husľami a príbehmi z hôr."
+    },
+    {
+      "id": "kovova-luna",
+      "name": "Kovová Luna",
+      "genre": "Elektronika",
+      "country": "PL",
+      "day": "fri",
+      "stage": "tent",
+      "start": "23:00",
+      "end": "01:00",
+      "description": "Temné techno a hypnotické vizuály do skorého rána."
+    },
+    {
+      "id": "zlate-ruky",
+      "name": "Zlaté ruky",
+      "genre": "Hip-hop",
+      "country": "SK",
+      "day": "fri",
+      "stage": "main",
+      "start": "21:00",
+      "end": "22:15",
+      "description": "Hip-hop so živou kapelou a dychovou sekciou."
+    },
+    {
+      "id": "mlha",
+      "name": "Mlha",
+      "genre": "Elektronika",
+      "country": "CZ",
+      "day": "sat",
+      "stage": "forest",
+      "start": "19:00",
+      "end": "20:15",
+      "description": "Ambientná elektronika pri západe slnka."
+    },
+    {
+      "id": "bratia-vetra",
+      "name": "Bratia vetra",
+      "genre": "Rock",
+      "country": "SK",
+      "day": "sat",
+      "stage": "main",
+      "start": "21:30",
+      "end": "23:00",
+      "description": "Headliner sobotného večera a dve hodiny klasického rocku."
+    },
+    {
+      "id": "test-band",
+      "name": "Test Band",
+      "genre": "Pop",
+      "country": "SK",
+      "day": "sat",
+      "stage": "tent",
+      "start": "18:00",
+      "end": "19:00",
+      "description": "Testovací interpret."
+    }
+  ]
+}
