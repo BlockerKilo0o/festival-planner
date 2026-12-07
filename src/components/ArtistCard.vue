@@ -1,4 +1,6 @@
 <script setup>
+import { RouterLink } from 'vue-router'
+
 defineProps({
   artist: { type: Object, required: true },
   stageName: { type: String, default: '' },
@@ -8,12 +10,12 @@ defineProps({
 
 <template>
   <!-- Karta interpreta -->
-  <article class="artist-card">
+  <RouterLink :to="{ name: 'artist', params: { id: artist.id } }" class="artist-card">
     <span class="genre">{{ artist.genre }}</span>
     <h3>{{ artist.name }}</h3>
     <p class="meta">{{ dayLabel }} · {{ artist.start }} – {{ artist.end }}</p>
     <p class="stage">{{ stageName }}</p>
-  </article>
+  </RouterLink>
 </template>
 
 <style scoped>
