@@ -1,12 +1,36 @@
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { useFestivalStore } from './festival'
+
+const STORAGE_KEY = 'vlna-fest-favorites'
+
+// Načítanie z localStorage
+function load() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? []
+  } catch {
+    return []
+  }
+}
 
 export const useScheduleStore = defineStore('schedule', () => {
   const festival = useFestivalStore()
 
   // State
-  const favoriteIds = ref([])
+  const favoriteIds = ref(load())
+
+  // Uloženie do localStorage
+  watch(
+    favoriteIds,
+    (ids) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids))
+      } catch {
+        // localStorage nie je dostupný
+      }
+    },
+    { deep: true },
+  )
 
   // Getters
   const favoriteArtists = computed(() =>
