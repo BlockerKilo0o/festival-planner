@@ -1,5 +1,8 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import { useScheduleStore } from '@/stores/schedule'
+
+const schedule = useScheduleStore()
 
 // Odkazy v menu
 const links = [
@@ -20,6 +23,9 @@ const links = [
     <nav>
       <RouterLink v-for="link in links" :key="link.to" :to="link.to">
         {{ link.label }}
+        <span v-if="link.to === '/my-schedule' && schedule.count" class="badge">
+          {{ schedule.count }}
+        </span>
       </RouterLink>
     </nav>
   </header>
@@ -67,5 +73,14 @@ nav a:hover {
 nav a.router-link-exact-active {
   color: var(--bg);
   background: var(--accent);
+}
+.badge {
+  margin-left: 0.3rem;
+  padding: 0 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--bg);
+  border-radius: 999px;
+  background: var(--accent-2);
 }
 </style>
