@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
 import { useScheduleStore } from '@/stores/schedule'
 import ArtistCard from '@/components/ArtistCard.vue'
+import ClashWarning from '@/components/ClashWarning.vue'
 
 const festival = useFestivalStore()
 const schedule = useScheduleStore()
@@ -24,6 +25,8 @@ const byDay = computed(() =>
 <template>
   <main>
     <h1>Môj program</h1>
+
+    <ClashWarning :clashes="schedule.clashes" />
 
     <!-- Program po dňoch -->
     <section v-for="day in byDay" :key="day.id" class="day">

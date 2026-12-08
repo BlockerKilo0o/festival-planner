@@ -4,6 +4,12 @@ import { useFestivalStore } from './festival'
 
 const STORAGE_KEY = 'vlna-fest-favorites'
 
+// Čas "HH:MM" na minúty
+function toMinutes(time) {
+  const [h, m] = time.split(':').map(Number)
+  return (h < 12 ? h + 24 : h) * 60 + m
+}
+
 // Načítanie z localStorage
 function load() {
   try {
@@ -39,6 +45,26 @@ export const useScheduleStore = defineStore('schedule', () => {
 
   const count = computed(() => favoriteIds.value.length)
 
+  // Kolízie v programe
+  const clashes = computed(() => {
+    const result = []
+    const list = favoriteArtists.value
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const a = list[i]
+        const b = list[j]
+        if (
+          a.day === b.day &&
+          toMinutes(a.start) < toMinutes(b.end) &&
+          toMinutes(b.start) < toMinutes(a.end)
+        ) {
+          result.push({ first: a, second: b })
+        }
+      }
+    }
+    return result
+  })
+
   // Akcie
   function isFavorite(id) {
     return favoriteIds.value.includes(id)
@@ -52,5 +78,5 @@ export const useScheduleStore = defineStore('schedule', () => {
     }
   }
 
-  return { favoriteIds, favoriteArtists, count, isFavorite, toggle }
+  return { favoriteIds, favoriteArtists, count, clashes, isFavorite, toggle }
 })
