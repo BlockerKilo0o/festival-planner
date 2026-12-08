@@ -2,12 +2,15 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
+import { useScheduleStore } from '@/stores/schedule'
+import FavoriteButton from '@/components/FavoriteButton.vue'
 
 const props = defineProps({
   id: { type: String, required: true },
 })
 
 const festival = useFestivalStore()
+const schedule = useScheduleStore()
 
 const artist = computed(() => festival.getArtist(props.id))
 const day = computed(() => festival.getDay(artist.value?.day))
@@ -42,6 +45,12 @@ const stage = computed(() => festival.getStage(artist.value?.stage))
           <dd>{{ artist.country }}</dd>
         </div>
       </dl>
+
+      <FavoriteButton
+        class="favorite"
+        :active="schedule.isFavorite(artist.id)"
+        @toggle="schedule.toggle(artist.id)"
+      />
     </article>
 
     <!-- Neexistujúci interpret -->
@@ -102,6 +111,10 @@ dt {
 dd {
   margin: 0;
   font-weight: 600;
+}
+
+.favorite {
+  margin-top: 1.5rem;
 }
 
 .missing {

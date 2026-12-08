@@ -3,11 +3,13 @@ import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useFestivalStore } from '@/stores/festival'
 import { useFilterStore } from '@/stores/filters'
+import { useScheduleStore } from '@/stores/schedule'
 import ArtistCard from '@/components/ArtistCard.vue'
 import FilterSelect from '@/components/FilterSelect.vue'
 
 const festival = useFestivalStore()
 const filters = useFilterStore()
+const schedule = useScheduleStore()
 const { day, stage, genre } = storeToRefs(filters)
 
 // Možnosti filtrov
@@ -49,6 +51,8 @@ const sortedArtists = computed(() =>
         :artist="artist"
         :stage-name="festival.getStage(artist.stage)?.name"
         :day-label="festival.getDay(artist.day)?.label"
+        :favorite="schedule.isFavorite(artist.id)"
+        @toggle-favorite="schedule.toggle(artist.id)"
       />
     </div>
     <p v-else class="empty">Žiadny interpret nevyhovuje filtrom.</p>

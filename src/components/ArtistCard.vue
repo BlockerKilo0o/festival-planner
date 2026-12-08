@@ -1,25 +1,38 @@
 <script setup>
 import { RouterLink } from 'vue-router'
+import FavoriteButton from './FavoriteButton.vue'
 
 defineProps({
   artist: { type: Object, required: true },
   stageName: { type: String, default: '' },
   dayLabel: { type: String, default: '' },
+  favorite: { type: Boolean, default: false },
 })
+
+const emit = defineEmits(['toggle-favorite'])
 </script>
 
 <template>
   <!-- Karta interpreta -->
-  <RouterLink :to="{ name: 'artist', params: { id: artist.id } }" class="artist-card">
+  <article class="artist-card" :class="{ favorite }">
     <span class="genre">{{ artist.genre }}</span>
-    <h3>{{ artist.name }}</h3>
+    <h3>
+      <RouterLink :to="{ name: 'artist', params: { id: artist.id } }" class="link">
+        {{ artist.name }}
+      </RouterLink>
+    </h3>
     <p class="meta">{{ dayLabel }} · {{ artist.start }} – {{ artist.end }}</p>
     <p class="stage">{{ stageName }}</p>
-  </RouterLink>
+
+    <div class="actions">
+      <FavoriteButton :active="favorite" @toggle="emit('toggle-favorite')" />
+    </div>
+  </article>
 </template>
 
 <style scoped>
 .artist-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
@@ -34,6 +47,16 @@ defineProps({
 .artist-card:hover {
   transform: translateY(-3px);
   border-color: var(--accent);
+}
+
+.artist-card.favorite {
+  border-color: var(--accent);
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
 }
 
 .genre {
@@ -54,5 +77,12 @@ h3 {
 .stage {
   color: var(--muted);
   font-size: 0.9rem;
+}
+
+.actions {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 </style>
