@@ -2,16 +2,59 @@
   "name": "Vlna Fest",
   "start": "2027-07-15T16:00:00",
   "days": [
-    { "id": "thu", "label": "Štvrtok", "date": "2027-07-15" },
-    { "id": "fri", "label": "Piatok", "date": "2027-07-16" },
-    { "id": "sat", "label": "Sobota", "date": "2027-07-17" }
+    {
+      "id": "thu",
+      "label": "Štvrtok",
+      "date": "2027-07-15"
+    },
+    {
+      "id": "fri",
+      "label": "Piatok",
+      "date": "2027-07-16"
+    },
+    {
+      "id": "sat",
+      "label": "Sobota",
+      "date": "2027-07-17"
+    }
   ],
   "stages": [
-    { "id": "main", "name": "Hlavná stage" },
-    { "id": "forest", "name": "Lesná stage" },
-    { "id": "tent", "name": "Stan" }
+    {
+      "id": "main",
+      "name": "Hlavná stage"
+    },
+    {
+      "id": "forest",
+      "name": "Lesná stage"
+    },
+    {
+      "id": "tent",
+      "name": "Stan"
+    }
   ],
   "artists": [
+    {
+      "id": "biele-vrany",
+      "name": "Biele vrany",
+      "genre": "Pop",
+      "country": "SK",
+      "day": "thu",
+      "stage": "main",
+      "start": "17:00",
+      "end": "18:00",
+      "description": "Svieži pop s chytľavými melódiami na úvod festivalu."
+    },
+    {
+      "id": "echo-z-pivnice",
+      "name": "Echo z pivnice",
+      "genre": "Rock",
+      "country": "CZ",
+      "day": "thu",
+      "stage": "main",
+      "start": "18:30",
+      "end": "19:30",
+      "description": "Surový garážový rock z pražských klubov."
+    },
     {
       "id": "neonove-more",
       "name": "Neónové more",
@@ -35,6 +78,17 @@
       "description": "Energický rock, ktorý sa najlepšie počúva čo najbližšie pri pódiu."
     },
     {
+      "id": "ranna-rosa",
+      "name": "Ranná rosa",
+      "genre": "Folk",
+      "country": "SK",
+      "day": "thu",
+      "stage": "forest",
+      "start": "17:30",
+      "end": "18:30",
+      "description": "Viachlasný spev a akustické gitary."
+    },
+    {
       "id": "lisaj",
       "name": "Lišaj",
       "genre": "Folk",
@@ -46,15 +100,70 @@
       "description": "Akustický folk s husľami a príbehmi z hôr."
     },
     {
-      "id": "kovova-luna",
-      "name": "Kovová Luna",
+      "id": "ticha-voda",
+      "name": "Tichá voda",
+      "genre": "Elektronika",
+      "country": "SK",
+      "day": "thu",
+      "stage": "forest",
+      "start": "22:00",
+      "end": "23:00",
+      "description": "Pokojná elektronika pod korunami stromov."
+    },
+    {
+      "id": "pixel-duo",
+      "name": "Pixel Duo",
       "genre": "Elektronika",
       "country": "PL",
-      "day": "fri",
+      "day": "thu",
       "stage": "tent",
-      "start": "23:00",
+      "start": "19:00",
+      "end": "20:00",
+      "description": "Hravá elektronika s 8-bitovými zvukmi."
+    },
+    {
+      "id": "drevene-srdce",
+      "name": "Drevené srdce",
+      "genre": "Indie",
+      "country": "HU",
+      "day": "thu",
+      "stage": "tent",
+      "start": "21:00",
+      "end": "22:00",
+      "description": "Snový indie rock s výrazným basom."
+    },
+    {
+      "id": "nocna-linka",
+      "name": "Nočná linka",
+      "genre": "Elektronika",
+      "country": "SK",
+      "day": "thu",
+      "stage": "tent",
+      "start": "23:30",
       "end": "01:00",
-      "description": "Temné techno a hypnotické vizuály do skorého rána."
+      "description": "House a disco až do noci."
+    },
+    {
+      "id": "slnecne-hodiny",
+      "name": "Slnečné hodiny",
+      "genre": "Pop",
+      "country": "SK",
+      "day": "fri",
+      "stage": "main",
+      "start": "17:00",
+      "end": "18:00",
+      "description": "Letný pop, pri ktorom sa nedá stáť na mieste."
+    },
+    {
+      "id": "papierove-lode",
+      "name": "Papierové lode",
+      "genre": "Indie",
+      "country": "CZ",
+      "day": "fri",
+      "stage": "main",
+      "start": "19:00",
+      "end": "20:15",
+      "description": "Jemný indie pop s husľami a klavírom."
     },
     {
       "id": "zlate-ruky",
@@ -68,15 +177,114 @@
       "description": "Hip-hop so živou kapelou a dychovou sekciou."
     },
     {
-      "id": "mlha",
-      "name": "Mlha",
+      "id": "severny-vietor",
+      "name": "Severný vietor",
+      "genre": "Rock",
+      "country": "SK",
+      "day": "fri",
+      "stage": "main",
+      "start": "22:45",
+      "end": "00:15",
+      "description": "Piatkový headliner s veľkou svetelnou show."
+    },
+    {
+      "id": "matovy-caj",
+      "name": "Mätový čaj",
+      "genre": "Folk",
+      "country": "SK",
+      "day": "fri",
+      "stage": "forest",
+      "start": "18:00",
+      "end": "19:00",
+      "description": "Folk so štipkou jazzu a humoru."
+    },
+    {
+      "id": "hlboky-les",
+      "name": "Hlboký les",
+      "genre": "Folk",
+      "country": "CZ",
+      "day": "fri",
+      "stage": "forest",
+      "start": "20:00",
+      "end": "21:00",
+      "description": "Tajomný folk s cimbalom."
+    },
+    {
+      "id": "svetlusky",
+      "name": "Svetlušky",
+      "genre": "Indie",
+      "country": "SK",
+      "day": "fri",
+      "stage": "forest",
+      "start": "21:30",
+      "end": "22:30",
+      "description": "Gitarový indie s ženskými vokálmi."
+    },
+    {
+      "id": "basova-dielna",
+      "name": "Basová dielňa",
+      "genre": "Hip-hop",
+      "country": "SK",
+      "day": "fri",
+      "stage": "tent",
+      "start": "19:30",
+      "end": "20:30",
+      "description": "Mladí producenti a ťažké basy."
+    },
+    {
+      "id": "rymy-z-ulice",
+      "name": "Rýmy z ulice",
+      "genre": "Hip-hop",
+      "country": "CZ",
+      "day": "fri",
+      "stage": "tent",
+      "start": "21:00",
+      "end": "22:00",
+      "description": "Klasický boom bap s ostrými textami."
+    },
+    {
+      "id": "kovova-luna",
+      "name": "Kovová Luna",
       "genre": "Elektronika",
+      "country": "PL",
+      "day": "fri",
+      "stage": "tent",
+      "start": "23:00",
+      "end": "01:00",
+      "description": "Temné techno a hypnotické vizuály do skorého rána."
+    },
+    {
+      "id": "modry-balon",
+      "name": "Modrý balón",
+      "genre": "Pop",
+      "country": "SK",
+      "day": "sat",
+      "stage": "main",
+      "start": "16:30",
+      "end": "17:30",
+      "description": "Pop pre celú rodinu na sobotné popoludnie."
+    },
+    {
+      "id": "horuce-leto",
+      "name": "Horúce leto",
+      "genre": "Pop",
       "country": "CZ",
       "day": "sat",
-      "stage": "forest",
-      "start": "19:00",
-      "end": "20:15",
-      "description": "Ambientná elektronika pri západe slnka."
+      "stage": "main",
+      "start": "18:30",
+      "end": "19:45",
+      "description": "Tanečný pop s dychovou sekciou."
+    },
+    {
+      "id": "strieborny-prach",
+      "name": "Strieborný prach",
+      "genre": "Indie",
+      "country": "PL",
+      "day": "sat",
+      "stage": "main",
+      "start": "20:00",
+      "end": "21:00",
+      "description": "Atmosférický indie s gitarovými plochami."
     },
     {
       "id": "bratia-vetra",
@@ -90,15 +298,70 @@
       "description": "Headliner sobotného večera a dve hodiny klasického rocku."
     },
     {
-      "id": "test-band",
-      "name": "Test Band",
-      "genre": "Pop",
+      "id": "ozvena",
+      "name": "Ozvena",
+      "genre": "Folk",
+      "country": "SK",
+      "day": "sat",
+      "stage": "forest",
+      "start": "17:00",
+      "end": "18:15",
+      "description": "Folk inšpirovaný ľudovými piesňami."
+    },
+    {
+      "id": "mlha",
+      "name": "Mlha",
+      "genre": "Elektronika",
+      "country": "CZ",
+      "day": "sat",
+      "stage": "forest",
+      "start": "19:00",
+      "end": "20:15",
+      "description": "Ambientná elektronika pri západe slnka."
+    },
+    {
+      "id": "polarna-ziara",
+      "name": "Polárna žiara",
+      "genre": "Elektronika",
+      "country": "AT",
+      "day": "sat",
+      "stage": "forest",
+      "start": "21:00",
+      "end": "22:30",
+      "description": "Melodické techno a vizuály na plátne medzi stromami."
+    },
+    {
+      "id": "garazova-kapela",
+      "name": "Garážová kapela",
+      "genre": "Rock",
       "country": "SK",
       "day": "sat",
       "stage": "tent",
       "start": "18:00",
       "end": "19:00",
-      "description": "Testovací interpret."
+      "description": "Víťazi súťaže mladých kapiel."
+    },
+    {
+      "id": "beatbox-brigada",
+      "name": "Beatbox Brigáda",
+      "genre": "Hip-hop",
+      "country": "SK",
+      "day": "sat",
+      "stage": "tent",
+      "start": "20:30",
+      "end": "21:30",
+      "description": "Celý koncert len pomocou hlasu a mikrofónu."
+    },
+    {
+      "id": "neon-rave",
+      "name": "Neón Rave",
+      "genre": "Elektronika",
+      "country": "CZ",
+      "day": "sat",
+      "stage": "tent",
+      "start": "23:30",
+      "end": "02:00",
+      "description": "Záverečná párty festivalu."
     }
   ]
 }
