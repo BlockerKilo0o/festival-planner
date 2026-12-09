@@ -17,6 +17,11 @@ const router = createRouter({
     { path: '/timetable', name: 'timetable', component: () => import('../views/TimetableView.vue') },
     { path: '/my-schedule', name: 'my-schedule', component: () => import('../views/MyScheduleView.vue') },
     { path: '/map', name: 'map', component: () => import('../views/MapView.vue') },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('../views/NotFoundView.vue'),
+    },
   ],
 })
 
