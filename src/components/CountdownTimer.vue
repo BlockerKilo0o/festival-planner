@@ -50,7 +50,8 @@ const parts = computed(() => {
 }
 
 .part {
-  min-width: 70px;
+  flex: 1;
+  max-width: 90px;
   padding: 0.75rem 0.5rem;
   text-align: center;
   border: 1px solid var(--border);

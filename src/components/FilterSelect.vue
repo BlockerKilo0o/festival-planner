@@ -23,6 +23,7 @@ const emit = defineEmits(['update:modelValue'])
 
 <style scoped>
 .filter-select {
+  flex: 1 1 150px;
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
@@ -31,7 +32,7 @@ const emit = defineEmits(['update:modelValue'])
 }
 
 select {
-  min-width: 160px;
+  width: 100%;
   padding: 0.5rem 0.75rem;
   font: inherit;
   color: var(--text);

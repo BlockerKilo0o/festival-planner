@@ -41,7 +41,7 @@ const festival = useFestivalStore()
 }
 
 .hero h1 {
-  font-size: 3.5rem;
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
   margin-bottom: 0.5rem;
 }
 
@@ -73,5 +73,19 @@ const festival = useFestivalStore()
 
 .stat span {
   color: var(--muted);
+}
+
+@media (max-width: 700px) {
+  .hero {
+    padding: 2.5rem 1rem;
+  }
+
+  .stats {
+    gap: 0.5rem;
+  }
+
+  .stat strong {
+    font-size: 1.5rem;
+  }
 }
 </style>

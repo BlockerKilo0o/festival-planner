@@ -70,7 +70,7 @@ const stage = computed(() => festival.getStage(artist.value?.stage))
 }
 
 .detail {
-  padding: 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
@@ -88,7 +88,7 @@ const stage = computed(() => festival.getStage(artist.value?.stage))
 
 h1 {
   margin: 0.5rem 0;
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
 }
 
 .description {

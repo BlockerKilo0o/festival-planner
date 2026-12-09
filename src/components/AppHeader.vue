@@ -1,8 +1,10 @@
 <script setup>
-import { RouterLink } from 'vue-router'
+import { ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import { useScheduleStore } from '@/stores/schedule'
 
 const schedule = useScheduleStore()
+const route = useRoute()
 
 // Odkazy v menu
 const links = [
@@ -12,6 +14,16 @@ const links = [
   { to: '/my-schedule', label: 'Môj program' },
   { to: '/map', label: 'Mapa' },
 ]
+
+// Mobilné menu
+const menuOpen = ref(false)
+
+watch(
+  () => route.fullPath,
+  () => {
+    menuOpen.value = false
+  },
+)
 </script>
 
 <template>
@@ -19,8 +31,18 @@ const links = [
   <header class="app-header">
     <RouterLink to="/" class="logo">Vlna<span>Fest</span></RouterLink>
 
+    <button
+      type="button"
+      class="menu-button"
+      :aria-expanded="menuOpen"
+      aria-label="Menu"
+      @click="menuOpen = !menuOpen"
+    >
+      {{ menuOpen ? '✕' : '☰' }}
+    </button>
+
     <!-- Navigácia -->
-    <nav>
+    <nav :class="{ open: menuOpen }">
       <RouterLink v-for="link in links" :key="link.to" :to="link.to">
         {{ link.label }}
         <span v-if="link.to === '/my-schedule' && schedule.count" class="badge">
@@ -52,6 +74,17 @@ const links = [
   color: var(--accent);
 }
 
+.menu-button {
+  display: none;
+  padding: 0.3rem 0.7rem;
+  font-size: 1.25rem;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
 nav {
   display: flex;
   flex-wrap: wrap;
@@ -74,6 +107,7 @@ nav a.router-link-exact-active {
   color: var(--bg);
   background: var(--accent);
 }
+
 .badge {
   margin-left: 0.3rem;
   padding: 0 0.45rem;
@@ -82,5 +116,27 @@ nav a.router-link-exact-active {
   color: var(--bg);
   border-radius: 999px;
   background: var(--accent-2);
+}
+
+/* Mobil */
+@media (max-width: 700px) {
+  .menu-button {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+  }
 }
 </style>

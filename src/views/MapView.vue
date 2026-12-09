@@ -178,4 +178,10 @@ li span,
   color: var(--muted);
   font-size: 0.85rem;
 }
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
