@@ -1,5 +1,6 @@
 <script setup>
 import { useFestivalStore } from '@/stores/festival'
+import CountdownTimer from '@/components/CountdownTimer.vue'
 
 const festival = useFestivalStore()
 </script>
@@ -10,7 +11,7 @@ const festival = useFestivalStore()
     <section class="hero">
       <p class="date">15. – 17. júla 2027</p>
       <h1>{{ festival.name }}</h1>
-      <p class="text">Festival začína čoskoro.</p>
+      <CountdownTimer :target="festival.start" />
     </section>
 
     <!-- Čísla -->
@@ -47,10 +48,6 @@ const festival = useFestivalStore()
 .date {
   color: var(--accent-2);
   font-weight: 600;
-}
-
-.text {
-  color: var(--muted);
 }
 
 .stats {
