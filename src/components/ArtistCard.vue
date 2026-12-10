@@ -16,8 +16,8 @@ const emit = defineEmits(['toggle-favorite'])
   <!-- Karta interpreta -->
   <article class="artist-card" :class="{ favorite }">
     <div class="top">
-      <span>{{ dayLabel }} {{ artist.start }}–{{ artist.end }}</span>
       <span class="genre">{{ artist.genre }}</span>
+      <span class="time">{{ dayLabel }} · {{ artist.start }}–{{ artist.end }}</span>
     </div>
     <h3>
       <RouterLink :to="{ name: 'artist', params: { id: artist.id } }" class="link">
@@ -38,40 +38,49 @@ const emit = defineEmits(['toggle-favorite'])
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1rem 1.1rem 1.1rem;
-  border: 2px solid var(--text);
+  padding: 1.15rem 1.2rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
-  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
 }
 
 .artist-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 6px 6px 0 var(--text);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
 
 .artist-card.favorite {
-  background: var(--accent-soft);
+  border-color: var(--accent);
 }
 
 .top {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-bottom: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-bottom: 1px solid var(--text);
 }
 
 .genre {
-  color: var(--accent-2);
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.time {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 h3 {
-  margin: 0.75rem 0 0.25rem;
-  font-size: 1.75rem;
+  margin: 0.9rem 0 0.2rem;
+  font-size: 1.2rem;
 }
 
 .link::after {
@@ -81,8 +90,8 @@ h3 {
 }
 
 .stage {
-  color: var(--muted);
   font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .actions {

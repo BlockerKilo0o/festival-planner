@@ -25,37 +25,35 @@ defineProps({
 <style scoped>
 .time-slot {
   position: absolute;
-  left: 3px;
-  right: 3px;
+  left: 4px;
+  right: 4px;
   display: flex;
   flex-direction: column;
-  padding: 0.35rem 0.55rem;
+  padding: 0.35rem 0.6rem;
   overflow: hidden;
   font-size: 0.8rem;
-  border: 2px solid var(--text);
-  border-left-width: 6px;
-  border-left-color: var(--accent-2);
-  background: var(--surface);
-  transition: background 0.15s;
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent-soft);
+  transition: filter 0.15s;
 }
 
 .time-slot:hover {
-  background: var(--surface-2);
+  filter: brightness(0.96);
 }
 
 .time-slot.favorite {
-  color: var(--surface);
-  border-left-color: var(--text);
+  color: var(--accent-contrast);
+  border-left-color: var(--accent-hover);
   background: var(--accent);
 }
 
 strong {
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 span {
   font-size: 0.75rem;
+  opacity: 0.8;
 }
 </style>

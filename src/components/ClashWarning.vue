@@ -7,7 +7,7 @@ defineProps({
 <template>
   <!-- Upozornenie na kolízie -->
   <div v-if="clashes.length" class="clash-warning" role="alert">
-    <strong>Pozor, prekrývajú sa ti koncerty</strong>
+    <strong>Niektoré koncerty sa ti prekrývajú</strong>
     <ul>
       <li v-for="clash in clashes" :key="`${clash.first.id}-${clash.second.id}`">
         {{ clash.first.name }} ({{ clash.first.start }}–{{ clash.first.end }}) a
@@ -21,18 +21,15 @@ defineProps({
 .clash-warning {
   margin-bottom: 2rem;
   padding: 1rem 1.25rem;
-  border: 2px solid var(--text);
-  background: #ffd84d;
-}
-
-strong {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--warn-text);
+  border: 1px solid var(--warn-border);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
 }
 
 ul {
-  margin-top: 0.4rem;
-  padding-left: 1.25rem;
+  margin-top: 0.35rem;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
 }
 </style>

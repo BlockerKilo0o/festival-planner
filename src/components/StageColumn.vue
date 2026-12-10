@@ -48,16 +48,17 @@ h3 {
   align-items: center;
   justify-content: center;
   height: 2.75rem;
-  font-size: 1.15rem;
-  border-bottom: 2px solid var(--text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .track {
   position: relative;
-  border-left: 1px solid var(--text);
+  border-left: 1px solid var(--border);
   background: repeating-linear-gradient(
     to bottom,
-    rgba(26, 26, 26, 0.18) 0 1px,
+    var(--border) 0 1px,
     transparent 1px 60px
   );
 }
