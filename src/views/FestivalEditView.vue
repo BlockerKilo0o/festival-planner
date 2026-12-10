@@ -5,14 +5,13 @@ import { useFestivalStore } from '@/stores/festival'
 import { useScheduleStore } from '@/stores/schedule'
 import FestivalForm from '@/components/FestivalForm.vue'
 import StageEditor from '@/components/StageEditor.vue'
-import seed from '@/data/festivals.json'
 
 const festival = useFestivalStore()
 const schedule = useScheduleStore()
 const router = useRouter()
 
 const id = festival.currentId
-const isDemo = id === seed[0].id
+const isDemo = festival.isDemo(id)
 const saved = ref(false)
 const formKey = ref(0)
 

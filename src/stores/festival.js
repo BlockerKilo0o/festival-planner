@@ -6,6 +6,7 @@ import { formatDateRange, addDays, weekday } from '@/utils/date'
 import { createId } from '@/utils/id'
 
 const STORAGE_KEY = 'festival-planner-festivals'
+const DEMO_ID = seed[0].id
 
 // Načítanie z localStorage, inak ukážkové dáta
 function load() {
@@ -64,6 +65,10 @@ export const useFestivalStore = defineStore('festival', () => {
     const lastDay = days.value.at(-1)
     return lastDay ? `${addDays(lastDay.date, 1)}T12:00:00` : ''
   })
+
+  function isDemo(id) {
+    return id === DEMO_ID
+  }
 
   // Akcie – výber
   function select(id) {
@@ -207,6 +212,7 @@ export const useFestivalStore = defineStore('festival', () => {
     end,
     select,
     getFestival,
+    isDemo,
     getArtist,
     getDay,
     getStage,

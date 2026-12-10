@@ -3,20 +3,31 @@ import { ref, computed } from 'vue'
 import { useFestivalStore } from '@/stores/festival'
 import { useScheduleStore } from '@/stores/schedule'
 import StageColumn from '@/components/StageColumn.vue'
+import { toMinutes } from '@/utils/time'
 
 const festival = useFestivalStore()
 const schedule = useScheduleStore()
 
-// Nastavenie mriežky (16:00 – 02:00, 1 px = 1 minúta)
-const START_HOUR = 16
-const END_HOUR = 26
 const PX_PER_MINUTE = 1
 
-const startMinutes = START_HOUR * 60
-const height = (END_HOUR - START_HOUR) * 60 * PX_PER_MINUTE
-const hours = Array.from({ length: END_HOUR - START_HOUR }, (_, i) => (START_HOUR + i) % 24)
+// Rozsah hodín podľa koncertov (ak nie sú, 16:00 – 02:00)
+const startHour = computed(() => {
+  const starts = festival.artists.map((a) => toMinutes(a.start))
+  return starts.length ? Math.floor(Math.min(...starts) / 60) : 16
+})
 
-const selectedDay = ref(festival.days[0].id)
+const endHour = computed(() => {
+  const ends = festival.artists.map((a) => toMinutes(a.end))
+  return ends.length ? Math.ceil(Math.max(...ends) / 60) : 26
+})
+
+const startMinutes = computed(() => startHour.value * 60)
+const height = computed(() => (endHour.value - startHour.value) * 60 * PX_PER_MINUTE)
+const hours = computed(() =>
+  Array.from({ length: endHour.value - startHour.value }, (_, i) => (startHour.value + i) % 24),
+)
+
+const selectedDay = ref(festival.days[0]?.id ?? '')
 
 const dayArtists = computed(() => festival.artists.filter((a) => a.day === selectedDay.value))
 
@@ -42,8 +53,10 @@ function stageArtists(stageId) {
       </button>
     </div>
 
+    <p v-if="!festival.stages.length" class="empty">Festival zatiaľ nemá žiadne stage.</p>
+
     <!-- Mriežka rozvrhu -->
-    <div class="timetable">
+    <div v-else class="timetable">
       <div class="hours">
         <span v-for="hour in hours" :key="hour" :style="{ height: `${60 * PX_PER_MINUTE}px` }">
           {{ String(hour).padStart(2, '0') }}:00
@@ -117,5 +130,9 @@ function stageArtists(stageId) {
   font-weight: 600;
   color: var(--muted);
   transform: translateY(-0.5em);
+}
+
+.empty {
+  color: var(--muted);
 }
 </style>
