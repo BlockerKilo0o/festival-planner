@@ -3,6 +3,7 @@
     "id": "horizont-open-air",
     "name": "Horizont Open Air",
     "location": "Areál pri jazere",
+    "description": "Tri dni hudby na troch stage. Pozri si lineup a zostav si vlastný program.",
     "days": [
       {
         "id": "d1",

@@ -12,7 +12,10 @@ const festival = useFestivalStore()
     <section class="hero">
       <span class="date">{{ festival.dateRange }}</span>
       <h1>{{ festival.name }}</h1>
-      <p class="lead">Tri dni hudby na troch stage. Pozri si lineup a zostav si vlastný program.</p>
+      <p v-if="festival.location" class="place">{{ festival.location }}</p>
+      <p class="lead">
+        {{ festival.description || 'Pozri si lineup a zostav si vlastný program.' }}
+      </p>
 
       <div class="actions">
         <RouterLink :to="{ name: 'lineup' }" class="button primary">Pozrieť lineup</RouterLink>
@@ -65,6 +68,11 @@ const festival = useFestivalStore()
   font-size: clamp(2.75rem, 8vw, 4.75rem);
   letter-spacing: -0.035em;
   line-height: 1;
+}
+
+.place {
+  margin-top: 0.35rem;
+  font-weight: 600;
 }
 
 .lead {
