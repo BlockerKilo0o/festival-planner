@@ -98,7 +98,9 @@ const route = useRoute()
   }
 
   .tabs {
+    flex-wrap: wrap;
     width: 100%;
+    overflow-x: visible;
   }
 }
 </style>
