@@ -45,7 +45,7 @@ const byDay = computed(() =>
     <!-- Prázdny program -->
     <div v-if="!byDay.length" class="empty">
       <p>Zatiaľ nemáš v programe žiadneho interpreta.</p>
-      <RouterLink :to="{ name: 'lineup' }" class="button">Prejsť na lineup</RouterLink>
+      <RouterLink :to="{ name: 'lineup' }" class="button primary">Prejsť na lineup</RouterLink>
     </div>
   </main>
 </template>
@@ -76,19 +76,6 @@ h2 {
 }
 
 .button {
-  display: inline-block;
-  padding: 0.65rem 1.15rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--accent-contrast);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  cursor: pointer;
   margin-top: 1.1rem;
-}
-
-.button:hover {
-  background: var(--accent-hover);
 }
 </style>

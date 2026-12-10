@@ -7,7 +7,7 @@ import { RouterLink } from 'vue-router'
     <p class="code">404</p>
     <h1>Táto stránka neexistuje</h1>
     <p class="text">Možno si sa stratil cestou medzi stage-ami.</p>
-    <RouterLink to="/" class="button">Späť domov</RouterLink>
+    <RouterLink to="/" class="button primary">Späť domov</RouterLink>
   </main>
 </template>
 
@@ -30,19 +30,6 @@ import { RouterLink } from 'vue-router'
 }
 
 .button {
-  display: inline-block;
-  padding: 0.65rem 1.15rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--accent-contrast);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-sm);
-  background: var(--accent);
-  cursor: pointer;
   margin-top: 1.5rem;
-}
-
-.button:hover {
-  background: var(--accent-hover);
 }
 </style>

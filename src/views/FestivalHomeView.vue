@@ -89,29 +89,6 @@ const festival = useFestivalStore()
   margin-top: 1.75rem;
 }
 
-.button {
-  padding: 0.7rem 1.2rem;
-  font-weight: 700;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  transition: background 0.15s;
-}
-
-.button:hover {
-  background: var(--surface-2);
-}
-
-.button.primary {
-  color: var(--accent-contrast);
-  border-color: var(--accent);
-  background: var(--accent);
-}
-
-.button.primary:hover {
-  background: var(--accent-hover);
-}
-
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

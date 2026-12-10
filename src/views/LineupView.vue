@@ -33,7 +33,7 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
       <FilterSelect v-model="day" label="Deň" :options="dayOptions" />
       <FilterSelect v-model="stage" label="Stage" :options="stageOptions" />
       <FilterSelect v-model="genre" label="Žáner" :options="genreOptions" />
-      <button v-if="filters.isActive" class="reset" @click="filters.reset()">Zrušiť filtre</button>
+      <button v-if="filters.isActive" type="button" class="button" @click="filters.reset()">Zrušiť filtre</button>
     </div>
 
     <p v-if="festival.artists.length" class="count">Nájdených: {{ sortedArtists.length }}</p>
@@ -80,21 +80,6 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: var(--shadow);
-}
-
-.reset {
-  padding: 0.6rem 1rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  cursor: pointer;
-}
-
-.reset:hover {
-  border-color: var(--muted);
 }
 
 .count,
