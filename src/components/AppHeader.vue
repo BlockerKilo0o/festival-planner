@@ -29,16 +29,15 @@ watch(
 <template>
   <!-- Hlavička -->
   <header class="app-header">
-    <RouterLink to="/" class="logo">Vlna<span>Fest</span></RouterLink>
+    <RouterLink to="/" class="logo">Vlna Fest<span>’27</span></RouterLink>
 
     <button
       type="button"
       class="menu-button"
       :aria-expanded="menuOpen"
-      aria-label="Menu"
       @click="menuOpen = !menuOpen"
     >
-      {{ menuOpen ? '✕' : '☰' }}
+      {{ menuOpen ? 'Zavrieť' : 'Menu' }}
     </button>
 
     <!-- Navigácia -->
@@ -60,66 +59,71 @@ watch(
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.25rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0;
+  border-bottom: 2px solid var(--text);
 }
 
 .logo {
-  font-weight: 800;
-  font-size: 1.5rem;
-  letter-spacing: -0.5px;
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  text-transform: uppercase;
 }
 
 .logo span {
+  margin-left: 0.2rem;
   color: var(--accent);
 }
 
 .menu-button {
   display: none;
-  padding: 0.3rem 0.7rem;
-  font-size: 1.25rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
+  border: 2px solid var(--text);
+  background: transparent;
   cursor: pointer;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 1.5rem;
 }
 
 nav a {
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  color: var(--muted);
-  transition: background 0.2s, color 0.2s;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 3px solid transparent;
 }
 
 nav a:hover {
-  color: var(--text);
-  background: var(--surface-2);
+  border-bottom-color: var(--text);
 }
 
 nav a.router-link-exact-active {
-  color: var(--bg);
-  background: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .badge {
+  display: inline-block;
+  min-width: 1.3rem;
   margin-left: 0.3rem;
-  padding: 0 0.45rem;
+  padding: 0 0.3rem;
   font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--bg);
-  border-radius: 999px;
-  background: var(--accent-2);
+  text-align: center;
+  color: var(--surface);
+  background: var(--accent);
 }
 
 /* Mobil */
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .menu-button {
     display: block;
   }
@@ -127,7 +131,9 @@ nav a.router-link-exact-active {
   nav {
     display: none;
     flex-direction: column;
+    gap: 0;
     width: 100%;
+    border-top: 2px solid var(--text);
   }
 
   nav.open {
@@ -135,8 +141,13 @@ nav a.router-link-exact-active {
   }
 
   nav a {
-    padding: 0.7rem 1rem;
-    border-radius: 8px;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--text);
+  }
+
+  nav a.router-link-exact-active {
+    color: var(--accent);
+    border-bottom-color: var(--text);
   }
 }
 </style>
