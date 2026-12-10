@@ -32,7 +32,7 @@ const stageArtists = computed(() =>
     <div class="layout">
       <!-- Mapa -->
       <svg viewBox="0 0 600 400" class="map" role="img" aria-label="Mapa areálu festivalu">
-        <rect x="0" y="0" width="600" height="400" rx="16" class="ground" />
+        <rect x="0" y="0" width="600" height="400" class="ground" />
         <path d="M315 330 L315 250 M315 200 L315 130 M180 210 L250 225 M380 225 L440 225" class="path" />
         <g
           v-for="place in places"
@@ -44,7 +44,7 @@ const stageArtists = computed(() =>
           @click="selectedId = place.id"
           @keydown.enter="selectedId = place.id"
         >
-          <rect :x="place.x" :y="place.y" :width="place.w" :height="place.h" rx="10" />
+          <rect :x="place.x" :y="place.y" :width="place.w" :height="place.h" />
           <text :x="place.x + place.w / 2" :y="place.y + place.h / 2">{{ place.label }}</text>
         </g>
       </svg>
