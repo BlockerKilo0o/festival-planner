@@ -44,17 +44,20 @@ function slotHeight(artist) {
 }
 
 h3 {
-  height: 2.5rem;
-  font-size: 1rem;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  font-size: 1.15rem;
+  border-bottom: 2px solid var(--text);
 }
 
 .track {
   position: relative;
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--text);
   background: repeating-linear-gradient(
     to bottom,
-    var(--border) 0 1px,
+    rgba(26, 26, 26, 0.18) 0 1px,
     transparent 1px 60px
   );
 }

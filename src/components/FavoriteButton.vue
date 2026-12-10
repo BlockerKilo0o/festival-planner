@@ -15,26 +15,31 @@ const emit = defineEmits(['toggle'])
     :aria-pressed="active"
     @click="emit('toggle')"
   >
-    {{ active ? '★ V programe' : '☆ Pridať' }}
+    {{ active ? 'V programe ✓' : '+ Do programu' }}
   </button>
 </template>
 
 <style scoped>
 .favorite-button {
-  padding: 0.35rem 0.8rem;
-  font: inherit;
-  font-size: 0.85rem;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  border: 2px solid var(--text);
   background: transparent;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
 }
 
-.favorite-button:hover,
+.favorite-button:hover {
+  color: var(--surface);
+  background: var(--text);
+}
+
 .favorite-button.active {
-  color: var(--bg);
+  color: var(--surface);
+  border-color: var(--accent);
   background: var(--accent);
 }
 </style>

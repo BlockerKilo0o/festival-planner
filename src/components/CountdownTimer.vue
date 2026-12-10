@@ -44,35 +44,42 @@ const parts = computed(() => {
 <style scoped>
 .countdown {
   display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
+  max-width: 520px;
+  margin-top: 2rem;
+  border: 2px solid var(--text);
+  background: var(--surface);
 }
 
 .part {
   flex: 1;
-  max-width: 90px;
   padding: 0.75rem 0.5rem;
   text-align: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg);
+}
+
+.part + .part {
+  border-left: 2px solid var(--text);
 }
 
 strong {
   display: block;
-  font-size: 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
 span {
-  font-size: 0.75rem;
-  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .live {
-  margin-top: 1rem;
-  font-weight: 600;
-  color: var(--accent);
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  text-transform: uppercase;
 }
 </style>

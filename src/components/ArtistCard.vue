@@ -15,13 +15,15 @@ const emit = defineEmits(['toggle-favorite'])
 <template>
   <!-- Karta interpreta -->
   <article class="artist-card" :class="{ favorite }">
-    <span class="genre">{{ artist.genre }}</span>
+    <div class="top">
+      <span>{{ dayLabel }} {{ artist.start }}–{{ artist.end }}</span>
+      <span class="genre">{{ artist.genre }}</span>
+    </div>
     <h3>
       <RouterLink :to="{ name: 'artist', params: { id: artist.id } }" class="link">
         {{ artist.name }}
       </RouterLink>
     </h3>
-    <p class="meta">{{ dayLabel }} · {{ artist.start }} – {{ artist.end }}</p>
     <p class="stage">{{ stageName }}</p>
 
     <div class="actions">
@@ -35,22 +37,41 @@ const emit = defineEmits(['toggle-favorite'])
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   height: 100%;
-  padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: 1rem 1.1rem 1.1rem;
+  border: 2px solid var(--text);
   background: var(--surface);
-  transition: transform 0.2s, border-color 0.2s;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
 
 .artist-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--text);
 }
 
 .artist-card.favorite {
-  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--text);
+}
+
+.genre {
+  color: var(--accent-2);
+}
+
+h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.75rem;
 }
 
 .link::after {
@@ -59,21 +80,6 @@ const emit = defineEmits(['toggle-favorite'])
   inset: 0;
 }
 
-.genre {
-  align-self: flex-start;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 999px;
-  color: var(--bg);
-  background: var(--accent-2);
-}
-
-h3 {
-  font-size: 1.25rem;
-}
-
-.meta,
 .stage {
   color: var(--muted);
   font-size: 0.9rem;
@@ -83,6 +89,6 @@ h3 {
   position: relative;
   z-index: 1;
   margin-top: auto;
-  padding-top: 0.75rem;
+  padding-top: 1rem;
 }
 </style>
