@@ -8,7 +8,7 @@ const router = useRouter()
 
 function create(data) {
   const id = festival.addFestival(data)
-  router.push({ name: 'festival', params: { festivalId: id } })
+  router.push({ name: 'festival-edit', params: { festivalId: id } })
 }
 </script>
 

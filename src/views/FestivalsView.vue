@@ -17,8 +17,16 @@ const festival = useFestivalStore()
     </div>
 
     <!-- Zoznam festivalov -->
-    <div class="grid">
+    <div v-if="festival.festivals.length" class="grid">
       <FestivalCard v-for="item in festival.festivals" :key="item.id" :festival="item" />
+    </div>
+
+    <!-- Prázdny zoznam -->
+    <div v-else class="empty">
+      <p>Zatiaľ tu nie je žiadny festival.</p>
+      <button type="button" class="button" @click="festival.restoreDemo()">
+        Pridať ukážkový festival
+      </button>
     </div>
   </main>
 </template>
@@ -39,6 +47,18 @@ h1 {
 
 .lead {
   color: var(--muted);
+}
+
+.empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+.empty .button {
+  margin-top: 1rem;
 }
 
 .grid {

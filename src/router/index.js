@@ -33,6 +33,11 @@ const router = createRouter({
           component: () => import('../views/MyScheduleView.vue'),
         },
         { path: 'map', name: 'map', component: () => import('../views/MapView.vue') },
+        {
+          path: 'edit',
+          name: 'festival-edit',
+          component: () => import('../views/FestivalEditView.vue'),
+        },
       ],
     },
     {
