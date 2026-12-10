@@ -10,7 +10,7 @@ const festival = useFestivalStore()
   <main>
     <!-- Úvod -->
     <section class="hero">
-      <span class="date">15. – 17. júla 2027</span>
+      <span class="date">{{ festival.dateRange }}</span>
       <h1>{{ festival.name }}</h1>
       <p class="lead">Tri dni hudby na troch stage. Pozri si lineup a zostav si vlastný program.</p>
 
@@ -19,7 +19,7 @@ const festival = useFestivalStore()
         <RouterLink to="/my-schedule" class="button">Môj program</RouterLink>
       </div>
 
-      <CountdownTimer :target="festival.start" />
+      <CountdownTimer v-if="festival.start" :target="festival.start" />
     </section>
 
     <!-- Čísla -->

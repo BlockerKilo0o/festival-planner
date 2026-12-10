@@ -8,7 +8,7 @@ const festival = useFestivalStore()
   <!-- Pätička -->
   <footer class="app-footer">
     <p>© 2027 {{ festival.name }}</p>
-    <p>15. – 17. júla 2027</p>
+    <p>{{ festival.dateRange }}</p>
   </footer>
 </template>
 

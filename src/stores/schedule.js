@@ -8,24 +8,25 @@ const STORAGE_KEY = 'festival-planner-favorites'
 // Načítanie z localStorage
 function load() {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) ?? []
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {}
   } catch {
-    return []
+    return {}
   }
 }
 
 export const useScheduleStore = defineStore('schedule', () => {
   const festival = useFestivalStore()
 
-  // State
-  const favoriteIds = ref(load())
+  // State – obľúbení pre každý festival zvlášť { festivalId: [artistId, ...] }
+  const favoritesByFestival = ref(load())
 
   // Uloženie do localStorage
   watch(
-    favoriteIds,
-    (ids) => {
+    favoritesByFestival,
+    (value) => {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids))
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
       } catch {
         // localStorage nie je dostupný
       }
@@ -34,11 +35,13 @@ export const useScheduleStore = defineStore('schedule', () => {
   )
 
   // Getters
+  const favoriteIds = computed(() => favoritesByFestival.value[festival.currentId] ?? [])
+
   const favoriteArtists = computed(() =>
     festival.artists.filter((a) => favoriteIds.value.includes(a.id)),
   )
 
-  const count = computed(() => favoriteIds.value.length)
+  const count = computed(() => favoriteArtists.value.length)
 
   // Kolízie v programe
   const clashes = computed(() => {
@@ -66,11 +69,10 @@ export const useScheduleStore = defineStore('schedule', () => {
   }
 
   function toggle(id) {
-    if (isFavorite(id)) {
-      favoriteIds.value = favoriteIds.value.filter((f) => f !== id)
-    } else {
-      favoriteIds.value.push(id)
-    }
+    const ids = isFavorite(id)
+      ? favoriteIds.value.filter((f) => f !== id)
+      : [...favoriteIds.value, id]
+    favoritesByFestival.value[festival.currentId] = ids
   }
 
   return { favoriteIds, favoriteArtists, count, clashes, isFavorite, toggle }

@@ -5,19 +5,11 @@ import { useFestivalStore } from '@/stores/festival'
 
 const festival = useFestivalStore()
 
-// Miesta na mape
-const places = [
-  { id: 'main', type: 'stage', label: 'Hlavná stage', x: 230, y: 40, w: 180, h: 90 },
-  { id: 'forest', type: 'stage', label: 'Lesná stage', x: 40, y: 170, w: 140, h: 80 },
-  { id: 'tent', type: 'stage', label: 'Stan', x: 440, y: 180, w: 120, h: 90 },
-  { id: 'food', type: 'service', label: 'Jedlo a pitie', x: 250, y: 200, w: 130, h: 50, text: 'Stánky s jedlom, kávou a nealkom.' },
-  { id: 'wc', type: 'service', label: 'WC', x: 400, y: 300, w: 60, h: 40, text: 'Toalety a umyvárky.' },
-  { id: 'camp', type: 'service', label: 'Kemping', x: 40, y: 300, w: 180, h: 70, text: 'Stanové mestečko otvorené počas celého festivalu.' },
-  { id: 'entrance', type: 'service', label: 'Vstup', x: 260, y: 330, w: 110, h: 45, text: 'Výmena vstupeniek za náramky a info stánok.' },
-]
+// Miesta na mape sú v dátach festivalu
+const places = computed(() => festival.map ?? [])
 
-const selectedId = ref('main')
-const selected = computed(() => places.find((p) => p.id === selectedId.value))
+const selectedId = ref(places.value[0]?.id ?? '')
+const selected = computed(() => places.value.find((p) => p.id === selectedId.value))
 
 // Interpreti na vybranej stage
 const stageArtists = computed(() =>
@@ -29,7 +21,9 @@ const stageArtists = computed(() =>
   <main>
     <h1>Mapa areálu</h1>
 
-    <div class="layout">
+    <p v-if="!places.length" class="no-map">Tento festival nemá mapu areálu.</p>
+
+    <div v-else class="layout">
       <!-- Mapa -->
       <svg viewBox="0 0 600 400" class="map" role="img" aria-label="Mapa areálu festivalu">
         <rect x="0" y="0" width="600" height="400" rx="14" class="ground" />
@@ -68,6 +62,10 @@ const stageArtists = computed(() =>
 </template>
 
 <style scoped>
+.no-map {
+  color: var(--muted);
+}
+
 .layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
