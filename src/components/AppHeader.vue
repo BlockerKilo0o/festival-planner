@@ -2,8 +2,11 @@
 import { ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { useScheduleStore } from '@/stores/schedule'
+import { useThemeStore } from '@/stores/theme'
+import ThemeToggle from './ThemeToggle.vue'
 
 const schedule = useScheduleStore()
+const themeStore = useThemeStore()
 const route = useRoute()
 
 // Odkazy v menu
@@ -30,6 +33,8 @@ watch(
   <!-- Hlavička -->
   <header class="app-header">
     <RouterLink to="/" class="logo">Vlna Fest<span>’27</span></RouterLink>
+
+    <ThemeToggle class="theme" :theme="themeStore.theme" @toggle="themeStore.toggle()" />
 
     <button
       type="button"
