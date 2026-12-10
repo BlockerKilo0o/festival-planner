@@ -1,8 +1,6 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
-import { plural } from '@/utils/plural'
-import CountdownTimer from '@/components/CountdownTimer.vue'
 
 const festival = useFestivalStore()
 </script>
@@ -11,26 +9,22 @@ const festival = useFestivalStore()
   <main>
     <!-- Úvod -->
     <section class="hero">
-      <span class="date">{{ festival.dateRange }}</span>
+      <span class="date">{{ festival.dates }}</span>
       <h1>{{ festival.name }}</h1>
-      <p v-if="festival.location" class="place">{{ festival.location }}</p>
-      <p class="lead">
-        {{ festival.description || 'Pozri si lineup a zostav si vlastný program.' }}
-      </p>
+      <p class="place">{{ festival.location }}</p>
+      <p class="lead">{{ festival.description }}</p>
 
       <div class="actions">
         <RouterLink :to="{ name: 'lineup' }" class="button primary">Pozrieť lineup</RouterLink>
         <RouterLink :to="{ name: 'my-schedule' }" class="button">Môj program</RouterLink>
       </div>
-
-      <CountdownTimer v-if="festival.start" :target="festival.start" />
     </section>
 
     <!-- Čísla -->
     <section class="stats">
       <div class="stat">
         <strong>{{ festival.days.length }}</strong>
-        <span>{{ plural(festival.days.length, 'deň', 'dni', 'dní') }}</span>
+        <span>dni</span>
       </div>
       <div class="stat">
         <strong>{{ festival.stages.length }}</strong>
@@ -38,7 +32,7 @@ const festival = useFestivalStore()
       </div>
       <div class="stat">
         <strong>{{ festival.artists.length }}</strong>
-        <span>{{ plural(festival.artists.length, 'interpret', 'interpreti', 'interpretov') }}</span>
+        <span>interpretov</span>
       </div>
     </section>
   </main>
@@ -46,7 +40,6 @@ const festival = useFestivalStore()
 
 <style scoped>
 .hero {
-  margin-top: 0.25rem;
   padding: clamp(1.75rem, 5vw, 3.5rem);
   border: 1px solid var(--border);
   border-radius: 20px;

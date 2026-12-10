@@ -1,7 +1,6 @@
 import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { useFestivalStore } from './festival'
-import { toMinutes } from '@/utils/time'
 
 const STORAGE_KEY = 'festival-planner-favorites'
 
@@ -9,24 +8,24 @@ const STORAGE_KEY = 'festival-planner-favorites'
 function load() {
   try {
     const data = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return data && typeof data === 'object' && !Array.isArray(data) ? data : {}
+    return Array.isArray(data) ? data : []
   } catch {
-    return {}
+    return []
   }
 }
 
 export const useScheduleStore = defineStore('schedule', () => {
   const festival = useFestivalStore()
 
-  // State – obľúbení pre každý festival zvlášť { festivalId: [artistId, ...] }
-  const favoritesByFestival = ref(load())
+  // State
+  const favoriteIds = ref(load())
 
   // Uloženie do localStorage
   watch(
-    favoritesByFestival,
-    (value) => {
+    favoriteIds,
+    (ids) => {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ids))
       } catch {
         // localStorage nie je dostupný
       }
@@ -35,15 +34,13 @@ export const useScheduleStore = defineStore('schedule', () => {
   )
 
   // Getters
-  const favoriteIds = computed(() => favoritesByFestival.value[festival.currentId] ?? [])
-
   const favoriteArtists = computed(() =>
     festival.artists.filter((a) => favoriteIds.value.includes(a.id)),
   )
 
   const count = computed(() => favoriteArtists.value.length)
 
-  // Kolízie v programe
+  // Kolízie v programe – dva koncerty v ten istý deň, ktoré sa prekrývajú
   const clashes = computed(() => {
     const result = []
     const list = favoriteArtists.value
@@ -51,11 +48,7 @@ export const useScheduleStore = defineStore('schedule', () => {
       for (let j = i + 1; j < list.length; j++) {
         const a = list[i]
         const b = list[j]
-        if (
-          a.day === b.day &&
-          toMinutes(a.start) < toMinutes(b.end) &&
-          toMinutes(b.start) < toMinutes(a.end)
-        ) {
+        if (a.day === b.day && a.start < b.end && b.start < a.end) {
           result.push({ first: a, second: b })
         }
       }
@@ -69,10 +62,11 @@ export const useScheduleStore = defineStore('schedule', () => {
   }
 
   function toggle(id) {
-    const ids = isFavorite(id)
-      ? favoriteIds.value.filter((f) => f !== id)
-      : [...favoriteIds.value, id]
-    favoritesByFestival.value[festival.currentId] = ids
+    if (isFavorite(id)) {
+      favoriteIds.value = favoriteIds.value.filter((f) => f !== id)
+    } else {
+      favoriteIds.value.push(id)
+    }
   }
 
   return { favoriteIds, favoriteArtists, count, clashes, isFavorite, toggle }

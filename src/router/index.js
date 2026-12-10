@@ -1,6 +1,10 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
-import { useFestivalStore } from '@/stores/festival'
-import FestivalsView from '../views/FestivalsView.vue'
+import HomeView from '../views/HomeView.vue'
+import LineupView from '../views/LineupView.vue'
+import ArtistDetailView from '../views/ArtistDetailView.vue'
+import MyScheduleView from '../views/MyScheduleView.vue'
+import MapView from '../views/MapView.vue'
+import NotFoundView from '../views/NotFoundView.vue'
 
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
@@ -12,45 +16,13 @@ const router = createRouter({
 
   // Routy
   routes: [
-    { path: '/', name: 'festivals', component: FestivalsView },
-    {
-      path: '/festival/:festivalId',
-      component: () => import('../views/FestivalLayout.vue'),
-      children: [
-        { path: '', name: 'festival', component: () => import('../views/FestivalHomeView.vue') },
-        { path: 'lineup', name: 'lineup', component: () => import('../views/LineupView.vue') },
-        {
-          path: 'artist/:id',
-          name: 'artist',
-          component: () => import('../views/ArtistDetailView.vue'),
-          props: true,
-        },
-        { path: 'timetable', name: 'timetable', component: () => import('../views/TimetableView.vue') },
-        {
-          path: 'my-schedule',
-          name: 'my-schedule',
-          component: () => import('../views/MyScheduleView.vue'),
-        },
-        { path: 'map', name: 'map', component: () => import('../views/MapView.vue') },
-      ],
-    },
-    {
-      path: '/:pathMatch(.*)*',
-      name: 'not-found',
-      component: () => import('../views/NotFoundView.vue'),
-    },
+    { path: '/', name: 'home', component: HomeView },
+    { path: '/lineup', name: 'lineup', component: LineupView },
+    { path: '/artist/:id', name: 'artist', component: ArtistDetailView, props: true },
+    { path: '/my-schedule', name: 'my-schedule', component: MyScheduleView },
+    { path: '/map', name: 'map', component: MapView },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
   ],
-})
-
-// Výber festivalu podľa adresy
-router.beforeEach((to) => {
-  if (!to.params.festivalId) return true
-
-  const festival = useFestivalStore()
-  if (!festival.select(to.params.festivalId)) {
-    return { name: 'not-found', params: { pathMatch: to.path.slice(1).split('/') } }
-  }
-  return true
 })
 
 export default router

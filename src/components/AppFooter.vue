@@ -1,16 +1,23 @@
 <script setup>
-const year = new Date().getFullYear()
+import { useFestivalStore } from '@/stores/festival'
+
+const festival = useFestivalStore()
 </script>
 
 <template>
   <!-- Pätička -->
   <footer class="app-footer">
-    <p>© {{ year }} Festival Planner</p>
+    <p>© 2027 {{ festival.name }}</p>
+    <p>{{ festival.dates }}</p>
   </footer>
 </template>
 
 <style scoped>
 .app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin-top: 4rem;
   padding-top: 1.25rem;
   font-size: 0.875rem;

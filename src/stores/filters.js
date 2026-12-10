@@ -1,4 +1,4 @@
-import { ref, computed, watch } from 'vue'
+import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import { useFestivalStore } from './festival'
 
@@ -28,9 +28,6 @@ export const useFilterStore = defineStore('filters', () => {
     stage.value = ''
     genre.value = ''
   }
-
-  // Pri zmene festivalu sa filtre vynulujú
-  watch(() => festival.currentId, reset)
 
   return { day, stage, genre, filteredArtists, isActive, reset }
 })

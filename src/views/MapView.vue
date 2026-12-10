@@ -5,11 +5,9 @@ import { useFestivalStore } from '@/stores/festival'
 
 const festival = useFestivalStore()
 
-// Miesta na mape sú v dátach festivalu
-const places = computed(() => festival.map ?? [])
-
-const selectedId = ref(places.value[0]?.id ?? '')
-const selected = computed(() => places.value.find((p) => p.id === selectedId.value))
+// Vybrané miesto na mape
+const selectedId = ref('main')
+const selected = computed(() => festival.places.find((p) => p.id === selectedId.value))
 
 // Interpreti na vybranej stage
 const stageArtists = computed(() =>
@@ -21,15 +19,13 @@ const stageArtists = computed(() =>
   <main>
     <h1>Mapa areálu</h1>
 
-    <p v-if="!places.length" class="no-map">Tento festival nemá mapu areálu.</p>
-
-    <div v-else class="layout">
+    <div class="layout">
       <!-- Mapa -->
       <svg viewBox="0 0 600 400" class="map" role="img" aria-label="Mapa areálu festivalu">
         <rect x="0" y="0" width="600" height="400" rx="14" class="ground" />
         <path d="M315 330 L315 250 M315 200 L315 130 M180 210 L250 225 M380 225 L440 225" class="path" />
         <g
-          v-for="place in places"
+          v-for="place in festival.places"
           :key="place.id"
           class="place"
           :class="[place.type, { active: place.id === selectedId }]"
@@ -62,10 +58,6 @@ const stageArtists = computed(() =>
 </template>
 
 <style scoped>
-.no-map {
-  color: var(--muted);
-}
-
 .layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
