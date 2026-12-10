@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
 import FestivalCard from '@/components/FestivalCard.vue'
 
@@ -7,8 +8,13 @@ const festival = useFestivalStore()
 
 <template>
   <main>
-    <h1>Festivaly</h1>
-    <p class="lead">Vyber festival a zostav si vlastný program koncertov.</p>
+    <div class="top">
+      <div>
+        <h1>Festivaly</h1>
+        <p class="lead">Vyber festival a zostav si vlastný program koncertov.</p>
+      </div>
+      <RouterLink :to="{ name: 'festival-new' }" class="button primary">+ Nový festival</RouterLink>
+    </div>
 
     <!-- Zoznam festivalov -->
     <div class="grid">
@@ -18,12 +24,20 @@ const festival = useFestivalStore()
 </template>
 
 <style scoped>
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
 h1 {
   margin-bottom: 0.4rem;
 }
 
 .lead {
-  margin-bottom: 1.75rem;
   color: var(--muted);
 }
 

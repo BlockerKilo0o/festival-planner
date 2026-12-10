@@ -1,6 +1,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
+import { plural } from '@/utils/plural'
 import CountdownTimer from '@/components/CountdownTimer.vue'
 
 const festival = useFestivalStore()
@@ -29,7 +30,7 @@ const festival = useFestivalStore()
     <section class="stats">
       <div class="stat">
         <strong>{{ festival.days.length }}</strong>
-        <span>dni</span>
+        <span>{{ plural(festival.days.length, 'deň', 'dni', 'dní') }}</span>
       </div>
       <div class="stat">
         <strong>{{ festival.stages.length }}</strong>
@@ -37,7 +38,7 @@ const festival = useFestivalStore()
       </div>
       <div class="stat">
         <strong>{{ festival.artists.length }}</strong>
-        <span>interpretov</span>
+        <span>{{ plural(festival.artists.length, 'interpret', 'interpreti', 'interpretov') }}</span>
       </div>
     </section>
   </main>

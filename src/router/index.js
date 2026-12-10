@@ -13,6 +13,7 @@ const router = createRouter({
   // Routy
   routes: [
     { path: '/', name: 'festivals', component: FestivalsView },
+    { path: '/new', name: 'festival-new', component: () => import('../views/NewFestivalView.vue') },
     {
       path: '/festival/:festivalId',
       component: () => import('../views/FestivalLayout.vue'),

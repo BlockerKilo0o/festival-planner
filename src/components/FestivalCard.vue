@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { formatDateRange } from '@/utils/date'
+import { plural } from '@/utils/plural'
 
 const props = defineProps({
   festival: { type: Object, required: true },
@@ -24,9 +25,12 @@ const dates = computed(() =>
     <p v-if="festival.location" class="location">{{ festival.location }}</p>
 
     <ul class="facts">
-      <li>{{ festival.days.length }} dni</li>
+      <li>{{ festival.days.length }} {{ plural(festival.days.length, 'deň', 'dni', 'dní') }}</li>
       <li>{{ festival.stages.length }} stage</li>
-      <li>{{ festival.artists.length }} interpretov</li>
+      <li>
+        {{ festival.artists.length }}
+        {{ plural(festival.artists.length, 'interpret', 'interpreti', 'interpretov') }}
+      </li>
     </ul>
   </article>
 </template>
