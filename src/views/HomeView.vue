@@ -6,7 +6,7 @@ const festival = useFestivalStore()
 </script>
 
 <template>
-  <main class="home">
+  <main>
     <!-- Úvod -->
     <section class="hero">
       <p class="date">15. – 17. júla 2027</p>
