@@ -19,11 +19,9 @@ const festival = useFestivalStore()
   justify-content: space-between;
   gap: 0.5rem;
   margin-top: 4rem;
-  padding-top: 1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-top: 2px solid var(--text);
+  padding-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
 }
 </style>

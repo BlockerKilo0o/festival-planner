@@ -32,18 +32,10 @@ watch(
 <template>
   <!-- Hlavička -->
   <header class="app-header">
-    <RouterLink to="/" class="logo">Vlna Fest<span>’27</span></RouterLink>
-
-    <ThemeToggle class="theme" :theme="themeStore.theme" @toggle="themeStore.toggle()" />
-
-    <button
-      type="button"
-      class="menu-button"
-      :aria-expanded="menuOpen"
-      @click="menuOpen = !menuOpen"
-    >
-      {{ menuOpen ? 'Zavrieť' : 'Menu' }}
-    </button>
+    <RouterLink to="/" class="logo">
+      <span class="dot"></span>
+      Vlna Fest
+    </RouterLink>
 
     <!-- Navigácia -->
     <nav :class="{ open: menuOpen }">
@@ -54,6 +46,23 @@ watch(
         </span>
       </RouterLink>
     </nav>
+
+    <div class="tools">
+      <ThemeToggle :theme="themeStore.theme" @toggle="themeStore.toggle()" />
+
+      <button
+        type="button"
+        class="menu-button"
+        :aria-expanded="menuOpen"
+        aria-label="Menu"
+        @click="menuOpen = !menuOpen"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path v-if="menuOpen" d="M6 6l12 12M18 6 6 18" />
+          <path v-else d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
   </header>
 </template>
 
@@ -62,83 +71,113 @@ watch(
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  padding: 1.1rem 0;
-  border-bottom: 2px solid var(--text);
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .logo {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  line-height: 1;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
-.logo span {
-  margin-left: 0.2rem;
-  color: var(--accent);
-}
-
-.menu-button {
-  display: none;
-  padding: 0.45rem 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text);
-  border: 2px solid var(--text);
-  background: transparent;
-  cursor: pointer;
+.dot {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 0.25rem;
+  margin-left: auto;
 }
 
 nav a {
-  padding: 0.3rem 0;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-bottom: 3px solid transparent;
+  display: flex;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s, color 0.15s;
 }
 
 nav a:hover {
-  border-bottom-color: var(--text);
+  color: var(--text);
+  background: var(--surface-2);
 }
 
 nav a.router-link-exact-active {
-  border-bottom-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .badge {
-  display: inline-block;
-  min-width: 1.3rem;
-  margin-left: 0.3rem;
-  padding: 0 0.3rem;
-  font-size: 0.75rem;
+  min-width: 1.25rem;
+  margin-left: 0.4rem;
+  padding: 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25rem;
   text-align: center;
-  color: var(--surface);
+  color: var(--accent-contrast);
+  border-radius: 999px;
   background: var(--accent);
 }
 
+.tools {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.menu-button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
 /* Mobil */
-@media (max-width: 760px) {
+@media (max-width: 800px) {
+  .tools {
+    margin-left: auto;
+  }
+
   .menu-button {
-    display: block;
+    display: inline-flex;
   }
 
   nav {
+    order: 3;
     display: none;
     flex-direction: column;
-    gap: 0;
     width: 100%;
-    border-top: 2px solid var(--text);
+    margin-left: 0;
+    padding-top: 0.5rem;
   }
 
   nav.open {
@@ -146,13 +185,7 @@ nav a.router-link-exact-active {
   }
 
   nav a {
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--text);
-  }
-
-  nav a.router-link-exact-active {
-    color: var(--accent);
-    border-bottom-color: var(--text);
+    padding: 0.75rem 0.9rem;
   }
 }
 </style>
