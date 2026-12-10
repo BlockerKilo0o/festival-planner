@@ -65,52 +65,57 @@ function stageArtists(stageId) {
 
 <style scoped>
 .tabs {
-  display: flex;
-  flex-wrap: wrap;
-  margin-bottom: 1.5rem;
-}
-
-.tabs button {
-  padding: 0.5rem 1.25rem;
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  text-transform: uppercase;
-  color: var(--text);
-  border: 2px solid var(--text);
-  background: var(--surface);
-  cursor: pointer;
-}
-
-.tabs button + button {
-  border-left: 0;
-}
-
-.tabs button:hover {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+  padding: 0.3rem;
+  border-radius: calc(var(--radius-sm) + 3px);
   background: var(--surface-2);
 }
 
+.tabs button {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: var(--text);
+}
+
 .tabs button.active {
-  color: var(--surface);
-  background: var(--text);
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .timetable {
   display: flex;
   overflow-x: auto;
-  padding-bottom: 1rem;
+  padding: 0.5rem 0.75rem 1rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .hours {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  width: 3.5rem;
+  width: 3.25rem;
   padding-top: 2.75rem;
 }
 
 .hours span {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--muted);
   transform: translateY(-0.5em);
 }
 </style>

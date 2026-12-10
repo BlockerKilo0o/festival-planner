@@ -10,8 +10,15 @@ const festival = useFestivalStore()
   <main>
     <!-- Úvod -->
     <section class="hero">
-      <p class="date">15. – 17. júla 2027</p>
+      <span class="date">15. – 17. júla 2027</span>
       <h1>{{ festival.name }}</h1>
+      <p class="lead">Tri dni hudby na troch stage. Pozri si lineup a zostav si vlastný program.</p>
+
+      <div class="actions">
+        <RouterLink to="/lineup" class="button primary">Pozrieť lineup</RouterLink>
+        <RouterLink to="/my-schedule" class="button">Môj program</RouterLink>
+      </div>
+
       <CountdownTimer :target="festival.start" />
     </section>
 
@@ -30,115 +37,106 @@ const festival = useFestivalStore()
         <span>interpretov</span>
       </div>
     </section>
-
-    <!-- Odkazy -->
-    <section class="links">
-      <RouterLink to="/lineup" class="link">
-        <span>Kto hrá</span>
-        <strong>Lineup →</strong>
-      </RouterLink>
-      <RouterLink to="/my-schedule" class="link">
-        <span>Vyber si koncerty</span>
-        <strong>Môj program →</strong>
-      </RouterLink>
-    </section>
   </main>
 </template>
 
 <style scoped>
 .hero {
-  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem);
-  border: 2px solid var(--text);
-  background: var(--accent);
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .date {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
   font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  color: var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
 }
 
 .hero h1 {
-  margin: 0.5rem 0 0;
-  font-size: clamp(4rem, 15vw, 10rem);
-  line-height: 0.85;
+  margin: 1rem 0 0.75rem;
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.lead {
+  max-width: 46ch;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.button {
+  padding: 0.7rem 1.2rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: background 0.15s;
+}
+
+.button:hover {
+  background: var(--surface-2);
+}
+
+.button.primary {
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.button.primary:hover {
+  background: var(--accent-hover);
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 2rem;
-  border-top: 2px solid var(--text);
-  border-bottom: 2px solid var(--text);
+  gap: 1rem;
+  margin-top: 1.25rem;
 }
 
 .stat {
-  padding: 1.25rem 1rem;
-}
-
-.stat + .stat {
-  border-left: 2px solid var(--text);
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .stat strong {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 7vw, 4rem);
-  font-weight: 400;
-  line-height: 1;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .stat span {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
-.links {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-.link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 1.5rem;
-  border: 2px solid var(--text);
-  background: var(--surface);
-  transition: background 0.15s, color 0.15s;
-}
-
-.link:hover {
-  color: var(--surface);
-  background: var(--text);
-}
-
-.link span {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.link strong {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-@media (max-width: 700px) {
-  .stat {
-    padding: 1rem 0.6rem;
+@media (max-width: 600px) {
+  .stats {
+    gap: 0.5rem;
   }
 
-  .links {
-    grid-template-columns: 1fr;
+  .stat {
+    padding: 1rem 0.9rem;
   }
 }
 </style>

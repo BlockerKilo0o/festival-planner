@@ -61,67 +61,69 @@ const stage = computed(() => festival.getStage(artist.value?.stage))
 <style scoped>
 .back {
   display: inline-block;
-  margin-bottom: 1.5rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-bottom: 2px solid transparent;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .back:hover {
-  border-bottom-color: var(--text);
+  color: var(--accent);
+}
+
+.detail {
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .genre {
-  font-size: 0.85rem;
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent-2);
+  color: var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
 }
 
 h1 {
-  margin: 0.4rem 0 1rem;
-  font-size: clamp(3rem, 10vw, 7rem);
-  line-height: 0.9;
+  margin: 0.9rem 0 0.6rem;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  letter-spacing: -0.03em;
 }
 
 .description {
-  max-width: 55ch;
-  font-size: 1.2rem;
+  max-width: 60ch;
+  font-size: 1.1rem;
+  color: var(--muted);
 }
 
 .info {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 2rem;
-  border-top: 2px solid var(--text);
-  border-bottom: 2px solid var(--text);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.75rem;
 }
 
 .info div {
-  padding: 1rem 1rem 1rem 0;
-}
-
-.info div + div {
-  padding-left: 1rem;
-  border-left: 1px solid var(--text);
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
 }
 
 dt {
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 dd {
-  margin: 0.2rem 0 0;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  text-transform: uppercase;
-  line-height: 1.1;
+  margin: 0.15rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .favorite {
@@ -129,22 +131,6 @@ dd {
 }
 
 .missing {
-  font-size: 1.2rem;
-}
-
-@media (max-width: 700px) {
-  .info {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .info div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-    border-top: 1px solid var(--text);
-  }
-
-  .info div:nth-child(4) {
-    border-top: 1px solid var(--text);
-  }
+  color: var(--muted);
 }
 </style>

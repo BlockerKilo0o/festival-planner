@@ -13,36 +13,36 @@ import { RouterLink } from 'vue-router'
 
 <style scoped>
 .not-found {
-  padding: 3rem 0;
+  padding: 4rem 1rem;
+  text-align: center;
 }
 
 .code {
-  font-family: var(--font-display);
-  font-size: clamp(6rem, 25vw, 14rem);
-  line-height: 0.85;
+  font-size: clamp(5rem, 18vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
   color: var(--accent);
 }
 
 .text {
-  font-size: 1.1rem;
+  color: var(--muted);
 }
 
 .button {
   display: inline-block;
-  padding: 0.6rem 1.1rem;
-  font-size: 0.8rem;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--surface);
-  border: 2px solid var(--text);
-  background: var(--text);
+  color: var(--accent-contrast);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
   cursor: pointer;
   margin-top: 1.5rem;
 }
 
 .button:hover {
-  border-color: var(--accent);
-  background: var(--accent);
+  background: var(--accent-hover);
 }
 </style>

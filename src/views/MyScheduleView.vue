@@ -52,45 +52,43 @@ const byDay = computed(() =>
 
 <style scoped>
 .day {
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 h2 {
-  margin-bottom: 1rem;
-  padding-bottom: 0.4rem;
-  font-size: 2rem;
-  border-bottom: 2px solid var(--text);
+  margin-bottom: 0.9rem;
+  font-size: 1.35rem;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
 }
 
 .empty {
-  padding: 3rem 1rem;
+  padding: 3rem 1.25rem;
   text-align: center;
-  font-size: 1.1rem;
-  border: 2px dashed var(--text);
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
 }
 
 .button {
   display: inline-block;
-  padding: 0.6rem 1.1rem;
-  font-size: 0.8rem;
+  padding: 0.65rem 1.15rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--surface);
-  border: 2px solid var(--text);
-  background: var(--text);
+  color: var(--accent-contrast);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
   cursor: pointer;
-  margin-top: 1.25rem;
+  margin-top: 1.1rem;
 }
 
 .button:hover {
-  border-color: var(--accent);
-  background: var(--accent);
+  background: var(--accent-hover);
 }
 </style>

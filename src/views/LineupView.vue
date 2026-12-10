@@ -56,41 +56,39 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 1rem;
-  padding-bottom: 1.25rem;
-  margin-bottom: 1rem;
-  border-bottom: 2px solid var(--text);
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .reset {
-  display: inline-block;
-  padding: 0.6rem 1.1rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--surface);
-  border: 2px solid var(--text);
-  background: var(--text);
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
   cursor: pointer;
 }
 
 .reset:hover {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--muted);
 }
 
 .count,
 .empty {
-  margin-bottom: 1.25rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
 }
 </style>

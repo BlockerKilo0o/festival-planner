@@ -32,7 +32,7 @@ const stageArtists = computed(() =>
     <div class="layout">
       <!-- Mapa -->
       <svg viewBox="0 0 600 400" class="map" role="img" aria-label="Mapa areálu festivalu">
-        <rect x="0" y="0" width="600" height="400" class="ground" />
+        <rect x="0" y="0" width="600" height="400" rx="14" class="ground" />
         <path d="M315 330 L315 250 M315 200 L315 130 M180 210 L250 225 M380 225 L440 225" class="path" />
         <g
           v-for="place in places"
@@ -44,7 +44,7 @@ const stageArtists = computed(() =>
           @click="selectedId = place.id"
           @keydown.enter="selectedId = place.id"
         >
-          <rect :x="place.x" :y="place.y" :width="place.w" :height="place.h" />
+          <rect :x="place.x" :y="place.y" :width="place.w" :height="place.h" rx="10" />
           <text :x="place.x + place.w / 2" :y="place.y + place.h / 2">{{ place.label }}</text>
         </g>
       </svg>
@@ -71,24 +71,25 @@ const stageArtists = computed(() =>
 .layout {
   display: grid;
   grid-template-columns: 2fr 1fr;
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: start;
 }
 
 .map {
   width: 100%;
   height: auto;
-  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .ground {
-  fill: #e6dfd0;
+  fill: var(--surface-2);
 }
 
 .path {
-  stroke: #cbbfa8;
+  stroke: var(--border);
   stroke-width: 12;
-  stroke-linecap: square;
+  stroke-linecap: round;
   fill: none;
 }
 
@@ -98,58 +99,65 @@ const stageArtists = computed(() =>
 }
 
 .place rect {
-  stroke: var(--text);
-  stroke-width: 2;
-  transition: fill 0.15s;
+  stroke-width: 1.5;
+  transition: fill 0.15s, stroke 0.15s;
 }
 
 .place.stage rect {
   fill: var(--surface);
+  stroke: var(--border);
 }
 
 .place.service rect {
   fill: var(--bg);
-  stroke-dasharray: 6 4;
+  stroke: var(--border);
+  stroke-dasharray: 5 4;
 }
 
 .place:hover rect,
 .place:focus-visible rect {
-  fill: var(--surface-2);
+  stroke: var(--accent);
 }
 
 .place.active rect {
   fill: var(--accent);
+  stroke: var(--accent);
 }
 
 .place.service.active rect {
-  fill: var(--accent-2);
+  fill: var(--accent-soft);
+  stroke: var(--accent);
 }
 
 .place text {
   fill: var(--text);
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   text-anchor: middle;
   dominant-baseline: middle;
   pointer-events: none;
 }
 
-.place.active text {
-  fill: var(--surface);
+.place.stage.active text {
+  fill: var(--accent-contrast);
+}
+
+.place.service.active text {
+  fill: var(--accent);
 }
 
 .info {
   padding: 1.25rem;
-  border: 2px solid var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 h2 {
   margin-bottom: 0.75rem;
-  font-size: 1.9rem;
+  font-size: 1.2rem;
 }
 
 ul {
@@ -163,21 +171,31 @@ li {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--text);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+li:last-child {
+  border-bottom: 0;
 }
 
 li a {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 li a:hover {
   color: var(--accent);
 }
 
-li span {
-  font-size: 0.8rem;
+li span,
+.info p {
+  font-size: 0.85rem;
+  color: var(--muted);
   white-space: nowrap;
+}
+
+.info p {
+  white-space: normal;
 }
 
 @media (max-width: 800px) {
