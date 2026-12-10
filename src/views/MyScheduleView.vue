@@ -52,34 +52,45 @@ const byDay = computed(() =>
 
 <style scoped>
 .day {
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
 }
 
 h2 {
-  margin-bottom: 0.75rem;
-  color: var(--accent-2);
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  font-size: 2rem;
+  border-bottom: 2px solid var(--text);
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
 }
 
 .empty {
   padding: 3rem 1rem;
   text-align: center;
-  color: var(--muted);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
+  font-size: 1.1rem;
+  border: 2px dashed var(--text);
 }
 
 .button {
   display: inline-block;
-  margin-top: 1rem;
-  padding: 0.5rem 1.2rem;
-  color: var(--bg);
-  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--surface);
+  border: 2px solid var(--text);
+  background: var(--text);
+  cursor: pointer;
+  margin-top: 1.25rem;
+}
+
+.button:hover {
+  border-color: var(--accent);
   background: var(--accent);
 }
 </style>

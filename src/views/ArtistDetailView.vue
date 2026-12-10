@@ -62,55 +62,66 @@ const stage = computed(() => festival.getStage(artist.value?.stage))
 .back {
   display: inline-block;
   margin-bottom: 1.5rem;
-  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 2px solid transparent;
 }
 
 .back:hover {
-  color: var(--accent);
-}
-
-.detail {
-  padding: clamp(1.25rem, 4vw, 2rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border-bottom-color: var(--text);
 }
 
 .genre {
-  display: inline-block;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  border-radius: 999px;
-  color: var(--bg);
-  background: var(--accent-2);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
 }
 
 h1 {
-  margin: 0.5rem 0;
-  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  margin: 0.4rem 0 1rem;
+  font-size: clamp(3rem, 10vw, 7rem);
+  line-height: 0.9;
 }
 
 .description {
-  max-width: 60ch;
-  color: var(--muted);
+  max-width: 55ch;
+  font-size: 1.2rem;
 }
 
 .info {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 1rem;
-  margin-top: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 2rem;
+  border-top: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
+}
+
+.info div {
+  padding: 1rem 1rem 1rem 0;
+}
+
+.info div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--text);
 }
 
 dt {
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 dd {
-  margin: 0;
-  font-weight: 600;
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  line-height: 1.1;
 }
 
 .favorite {
@@ -118,6 +129,22 @@ dd {
 }
 
 .missing {
-  color: var(--muted);
+  font-size: 1.2rem;
+}
+
+@media (max-width: 700px) {
+  .info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .info div:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--text);
+  }
+
+  .info div:nth-child(4) {
+    border-top: 1px solid var(--text);
+  }
 }
 </style>

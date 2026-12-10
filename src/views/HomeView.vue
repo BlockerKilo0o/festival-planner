@@ -1,4 +1,5 @@
 <script setup>
+import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
 import CountdownTimer from '@/components/CountdownTimer.vue'
 
@@ -29,63 +30,115 @@ const festival = useFestivalStore()
         <span>interpretov</span>
       </div>
     </section>
+
+    <!-- Odkazy -->
+    <section class="links">
+      <RouterLink to="/lineup" class="link">
+        <span>Kto hrá</span>
+        <strong>Lineup →</strong>
+      </RouterLink>
+      <RouterLink to="/my-schedule" class="link">
+        <span>Vyber si koncerty</span>
+        <strong>Môj program →</strong>
+      </RouterLink>
+    </section>
   </main>
 </template>
 
 <style scoped>
 .hero {
-  padding: 4rem 1.5rem;
-  text-align: center;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--surface-2), var(--surface));
-}
-
-.hero h1 {
-  font-size: clamp(2.5rem, 8vw, 3.5rem);
-  margin-bottom: 0.5rem;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+  border: 2px solid var(--text);
+  background: var(--accent);
 }
 
 .date {
-  color: var(--accent-2);
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero h1 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(4rem, 15vw, 10rem);
+  line-height: 0.85;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 1.5rem;
+  margin-top: 2rem;
+  border-top: 2px solid var(--text);
+  border-bottom: 2px solid var(--text);
 }
 
 .stat {
-  padding: 1.25rem;
-  text-align: center;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 1.25rem 1rem;
+}
+
+.stat + .stat {
+  border-left: 2px solid var(--text);
 }
 
 .stat strong {
   display: block;
-  font-size: 2rem;
-  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
 }
 
 .stat span {
-  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.5rem;
+  border: 2px solid var(--text);
+  background: var(--surface);
+  transition: background 0.15s, color 0.15s;
+}
+
+.link:hover {
+  color: var(--surface);
+  background: var(--text);
+}
+
+.link span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.link strong {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
 @media (max-width: 700px) {
-  .hero {
-    padding: 2.5rem 1rem;
+  .stat {
+    padding: 1rem 0.6rem;
   }
 
-  .stats {
-    gap: 0.5rem;
-  }
-
-  .stat strong {
-    font-size: 1.5rem;
+  .links {
+    grid-template-columns: 1fr;
   }
 }
 </style>

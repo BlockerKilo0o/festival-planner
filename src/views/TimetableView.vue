@@ -66,24 +66,32 @@ function stageArtists(stageId) {
 <style scoped>
 .tabs {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
   margin-bottom: 1.5rem;
 }
 
 .tabs button {
-  padding: 0.5rem 1.2rem;
-  font: inherit;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  text-transform: uppercase;
+  color: var(--text);
+  border: 2px solid var(--text);
   background: var(--surface);
   cursor: pointer;
 }
 
+.tabs button + button {
+  border-left: 0;
+}
+
+.tabs button:hover {
+  background: var(--surface-2);
+}
+
 .tabs button.active {
-  color: var(--bg);
-  border-color: var(--accent);
-  background: var(--accent);
+  color: var(--surface);
+  background: var(--text);
 }
 
 .timetable {
@@ -97,12 +105,12 @@ function stageArtists(stageId) {
   flex-direction: column;
   flex-shrink: 0;
   width: 3.5rem;
-  padding-top: 2.5rem;
+  padding-top: 2.75rem;
 }
 
 .hours span {
   font-size: 0.75rem;
-  color: var(--muted);
+  font-weight: 700;
   transform: translateY(-0.5em);
 }
 </style>

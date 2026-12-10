@@ -56,28 +56,41 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
   flex-wrap: wrap;
   align-items: flex-end;
   gap: 1rem;
+  padding-bottom: 1.25rem;
   margin-bottom: 1rem;
+  border-bottom: 2px solid var(--text);
 }
 
 .reset {
-  padding: 0.5rem 1rem;
-  font: inherit;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 8px;
-  background: transparent;
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--surface);
+  border: 2px solid var(--text);
+  background: var(--text);
   cursor: pointer;
+}
+
+.reset:hover {
+  border-color: var(--accent);
+  background: var(--accent);
 }
 
 .count,
 .empty {
-  color: var(--muted);
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
 }
 </style>

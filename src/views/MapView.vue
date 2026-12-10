@@ -78,16 +78,17 @@ const stageArtists = computed(() =>
 .map {
   width: 100%;
   height: auto;
+  border: 2px solid var(--text);
 }
 
 .ground {
-  fill: #1a2b22;
+  fill: #e6dfd0;
 }
 
 .path {
-  stroke: #3d5a48;
-  stroke-width: 10;
-  stroke-linecap: round;
+  stroke: #cbbfa8;
+  stroke-width: 12;
+  stroke-linecap: square;
   fill: none;
 }
 
@@ -97,61 +98,64 @@ const stageArtists = computed(() =>
 }
 
 .place rect {
+  stroke: var(--text);
   stroke-width: 2;
-  transition: fill 0.2s;
+  transition: fill 0.15s;
 }
 
 .place.stage rect {
-  fill: var(--surface-2);
-  stroke: var(--accent);
+  fill: var(--surface);
 }
 
 .place.service rect {
-  fill: var(--surface);
-  stroke: var(--accent-2);
+  fill: var(--bg);
+  stroke-dasharray: 6 4;
 }
 
 .place:hover rect,
-.place:focus-visible rect,
+.place:focus-visible rect {
+  fill: var(--surface-2);
+}
+
 .place.active rect {
   fill: var(--accent);
 }
 
-.place.service.active rect,
-.place.service:hover rect {
+.place.service.active rect {
   fill: var(--accent-2);
 }
 
 .place text {
   fill: var(--text);
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   text-anchor: middle;
   dominant-baseline: middle;
   pointer-events: none;
 }
 
-.place.active text,
-.place:hover text {
-  fill: var(--bg);
+.place.active text {
+  fill: var(--surface);
 }
 
 .info {
   padding: 1.25rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  border: 2px solid var(--text);
   background: var(--surface);
 }
 
 h2 {
   margin-bottom: 0.75rem;
-  color: var(--accent-2);
+  font-size: 1.9rem;
 }
 
 ul {
   padding: 0;
   list-style: none;
-  max-height: 320px;
+  max-height: 340px;
   overflow-y: auto;
 }
 
@@ -159,18 +163,21 @@ li {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid var(--border);
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--text);
+}
+
+li a {
+  font-weight: 700;
 }
 
 li a:hover {
   color: var(--accent);
 }
 
-li span,
-.info p {
-  color: var(--muted);
-  font-size: 0.85rem;
+li span {
+  font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 @media (max-width: 800px) {
