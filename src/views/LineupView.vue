@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
+import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
 import { useFilterStore } from '@/stores/filters'
 import { useScheduleStore } from '@/stores/schedule'
@@ -22,7 +23,10 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
 
 <template>
   <main>
-    <h1>Lineup</h1>
+    <div class="top">
+      <h1>Lineup</h1>
+      <RouterLink :to="{ name: 'artist-new' }" class="button primary">+ Pridať interpreta</RouterLink>
+    </div>
 
     <!-- Filtre -->
     <div class="filters">
@@ -32,7 +36,7 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
       <button v-if="filters.isActive" class="reset" @click="filters.reset()">Zrušiť filtre</button>
     </div>
 
-    <p class="count">Nájdených: {{ sortedArtists.length }}</p>
+    <p v-if="festival.artists.length" class="count">Nájdených: {{ sortedArtists.length }}</p>
 
     <!-- Zoznam interpretov -->
     <div v-if="sortedArtists.length" class="grid">
@@ -46,11 +50,25 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
         @toggle-favorite="schedule.toggle(artist.id)"
       />
     </div>
-    <p v-else class="empty">Žiadny interpret nevyhovuje filtrom.</p>
+    <p v-else-if="festival.artists.length" class="empty">Žiadny interpret nevyhovuje filtrom.</p>
+    <p v-else class="empty">Festival zatiaľ nemá žiadnych interpretov.</p>
   </main>
 </template>
 
 <style scoped>
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.top h1 {
+  margin-bottom: 0;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;

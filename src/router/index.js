@@ -26,6 +26,17 @@ const router = createRouter({
           component: () => import('../views/ArtistDetailView.vue'),
           props: true,
         },
+        {
+          path: 'artists/new',
+          name: 'artist-new',
+          component: () => import('../views/ArtistEditView.vue'),
+        },
+        {
+          path: 'artist/:id/edit',
+          name: 'artist-edit',
+          component: () => import('../views/ArtistEditView.vue'),
+          props: true,
+        },
         { path: 'timetable', name: 'timetable', component: () => import('../views/TimetableView.vue') },
         {
           path: 'my-schedule',

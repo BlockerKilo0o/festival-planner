@@ -87,10 +87,6 @@ function restoreDemo() {
 </template>
 
 <style scoped>
-h1 {
-  margin: 1.5rem 0 1.25rem;
-}
-
 .card {
   max-width: 720px;
   margin-bottom: 1.25rem;
