@@ -1,23 +1,41 @@
 <script setup>
-import { computed } from 'vue'
-import { storeToRefs } from 'pinia'
+import { ref, computed } from 'vue'
 import { useFestivalStore } from '@/stores/festival'
-import { useFilterStore } from '@/stores/filters'
 import { useScheduleStore } from '@/stores/schedule'
 import ArtistCard from '@/components/ArtistCard.vue'
 import FilterSelect from '@/components/FilterSelect.vue'
 
 const festival = useFestivalStore()
-const filters = useFilterStore()
 const schedule = useScheduleStore()
-const { day, stage, genre } = storeToRefs(filters)
+
+// Vybrané filtre (prázdny text = všetko)
+const day = ref('')
+const stage = ref('')
+const genre = ref('')
 
 // Možnosti filtrov
 const dayOptions = computed(() => festival.days.map((d) => ({ value: d.id, text: d.label })))
 const stageOptions = computed(() => festival.stages.map((s) => ({ value: s.id, text: s.name })))
 const genreOptions = computed(() => festival.genres.map((g) => ({ value: g, text: g })))
 
-const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtists))
+// Interpreti, ktorí vyhovujú filtrom
+const filteredArtists = computed(() => {
+  const list = festival.artists.filter(
+    (a) =>
+      (!day.value || a.day === day.value) &&
+      (!stage.value || a.stage === stage.value) &&
+      (!genre.value || a.genre === genre.value),
+  )
+  return festival.sortArtists(list)
+})
+
+const isFiltered = computed(() => day.value || stage.value || genre.value)
+
+function resetFilters() {
+  day.value = ''
+  stage.value = ''
+  genre.value = ''
+}
 </script>
 
 <template>
@@ -29,15 +47,15 @@ const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtist
       <FilterSelect v-model="day" label="Deň" :options="dayOptions" />
       <FilterSelect v-model="stage" label="Stage" :options="stageOptions" />
       <FilterSelect v-model="genre" label="Žáner" :options="genreOptions" />
-      <button v-if="filters.isActive" type="button" class="button" @click="filters.reset()">Zrušiť filtre</button>
+      <button v-if="isFiltered" type="button" class="button" @click="resetFilters">Zrušiť filtre</button>
     </div>
 
-    <p class="count">Nájdených: {{ sortedArtists.length }}</p>
+    <p class="count">Nájdených: {{ filteredArtists.length }}</p>
 
     <!-- Zoznam interpretov -->
-    <div v-if="sortedArtists.length" class="grid">
+    <div v-if="filteredArtists.length" class="grid">
       <ArtistCard
-        v-for="artist in sortedArtists"
+        v-for="artist in filteredArtists"
         :key="artist.id"
         :artist="artist"
         :stage-name="festival.getStage(artist.stage)?.name"
