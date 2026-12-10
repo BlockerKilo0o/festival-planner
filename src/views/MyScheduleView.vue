@@ -45,7 +45,7 @@ const byDay = computed(() =>
     <!-- Prázdny program -->
     <div v-if="!byDay.length" class="empty">
       <p>Zatiaľ nemáš v programe žiadneho interpreta.</p>
-      <RouterLink to="/lineup" class="button">Prejsť na lineup</RouterLink>
+      <RouterLink :to="{ name: 'lineup' }" class="button">Prejsť na lineup</RouterLink>
     </div>
   </main>
 </template>

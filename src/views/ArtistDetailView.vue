@@ -19,7 +19,7 @@ const stage = computed(() => festival.getStage(artist.value?.stage))
 
 <template>
   <main>
-    <RouterLink to="/lineup" class="back">← Späť na lineup</RouterLink>
+    <RouterLink :to="{ name: 'lineup' }" class="back">← Späť na lineup</RouterLink>
 
     <!-- Detail interpreta -->
     <article v-if="artist" class="detail">

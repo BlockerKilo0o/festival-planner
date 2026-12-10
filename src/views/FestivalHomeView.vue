@@ -15,8 +15,8 @@ const festival = useFestivalStore()
       <p class="lead">Tri dni hudby na troch stage. Pozri si lineup a zostav si vlastný program.</p>
 
       <div class="actions">
-        <RouterLink to="/lineup" class="button primary">Pozrieť lineup</RouterLink>
-        <RouterLink to="/my-schedule" class="button">Môj program</RouterLink>
+        <RouterLink :to="{ name: 'lineup' }" class="button primary">Pozrieť lineup</RouterLink>
+        <RouterLink :to="{ name: 'my-schedule' }" class="button">Môj program</RouterLink>
       </div>
 
       <CountdownTimer v-if="festival.start" :target="festival.start" />
@@ -42,6 +42,7 @@ const festival = useFestivalStore()
 
 <style scoped>
 .hero {
+  margin-top: 0.25rem;
   padding: clamp(1.75rem, 5vw, 3.5rem);
   border: 1px solid var(--border);
   border-radius: 20px;
