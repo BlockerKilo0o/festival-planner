@@ -23,7 +23,6 @@ const route = useRoute()
           <span v-if="schedule.count" class="badge">{{ schedule.count }}</span>
         </RouterLink>
         <RouterLink v-if="festival.map" :to="{ name: 'map' }" active-class="active">Mapa</RouterLink>
-        <RouterLink :to="{ name: 'festival-edit' }" active-class="active">Upraviť</RouterLink>
       </nav>
     </div>
 

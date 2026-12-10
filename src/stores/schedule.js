@@ -75,10 +75,5 @@ export const useScheduleStore = defineStore('schedule', () => {
     favoritesByFestival.value[festival.currentId] = ids
   }
 
-  // Pri zmazaní festivalu
-  function clearFestival(festivalId) {
-    delete favoritesByFestival.value[festivalId]
-  }
-
-  return { favoriteIds, favoriteArtists, count, clashes, isFavorite, toggle, clearFestival }
+  return { favoriteIds, favoriteArtists, count, clashes, isFavorite, toggle }
 })

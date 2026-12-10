@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { RouterLink, useRouter } from 'vue-router'
+import { RouterLink } from 'vue-router'
 import { useFestivalStore } from '@/stores/festival'
 import { useScheduleStore } from '@/stores/schedule'
 import FavoriteButton from '@/components/FavoriteButton.vue'
@@ -15,15 +15,6 @@ const schedule = useScheduleStore()
 const artist = computed(() => festival.getArtist(props.id))
 const day = computed(() => festival.getDay(artist.value?.day))
 const stage = computed(() => festival.getStage(artist.value?.stage))
-
-const router = useRouter()
-
-// Zmazanie interpreta
-function remove() {
-  if (!window.confirm(`Naozaj zmazať interpreta ${artist.value.name}?`)) return
-  festival.removeArtist(festival.currentId, props.id)
-  router.push({ name: 'lineup' })
-}
 </script>
 
 <template>
@@ -60,10 +51,6 @@ function remove() {
           :active="schedule.isFavorite(artist.id)"
           @toggle="schedule.toggle(artist.id)"
         />
-        <RouterLink :to="{ name: 'artist-edit', params: { id: artist.id } }" class="button small">
-          Upraviť
-        </RouterLink>
-        <button type="button" class="button small danger" @click="remove">Zmazať</button>
       </div>
     </article>
 

@@ -13,7 +13,6 @@ const router = createRouter({
   // Routy
   routes: [
     { path: '/', name: 'festivals', component: FestivalsView },
-    { path: '/new', name: 'festival-new', component: () => import('../views/NewFestivalView.vue') },
     {
       path: '/festival/:festivalId',
       component: () => import('../views/FestivalLayout.vue'),
@@ -26,17 +25,6 @@ const router = createRouter({
           component: () => import('../views/ArtistDetailView.vue'),
           props: true,
         },
-        {
-          path: 'artists/new',
-          name: 'artist-new',
-          component: () => import('../views/ArtistEditView.vue'),
-        },
-        {
-          path: 'artist/:id/edit',
-          name: 'artist-edit',
-          component: () => import('../views/ArtistEditView.vue'),
-          props: true,
-        },
         { path: 'timetable', name: 'timetable', component: () => import('../views/TimetableView.vue') },
         {
           path: 'my-schedule',
@@ -44,11 +32,6 @@ const router = createRouter({
           component: () => import('../views/MyScheduleView.vue'),
         },
         { path: 'map', name: 'map', component: () => import('../views/MapView.vue') },
-        {
-          path: 'edit',
-          name: 'festival-edit',
-          component: () => import('../views/FestivalEditView.vue'),
-        },
       ],
     },
     {
