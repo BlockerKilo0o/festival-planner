@@ -4,6 +4,11 @@ import HomeView from '../views/HomeView.vue'
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
 
+  // Po prechode na novú stránku skok hore
+  scrollBehavior() {
+    return { top: 0 }
+  },
+
   // Routy
   routes: [
     { path: '/', name: 'home', component: HomeView },

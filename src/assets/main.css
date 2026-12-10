@@ -47,3 +47,22 @@ h1 {
 main {
   padding-top: 1.5rem;
 }
+
+/* Prístupnosť a detaily */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--bg);
+  background: var(--accent);
+}
+
+button {
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+}

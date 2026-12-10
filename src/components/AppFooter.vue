@@ -1,0 +1,27 @@
+<script setup>
+import { useFestivalStore } from '@/stores/festival'
+
+const festival = useFestivalStore()
+</script>
+
+<template>
+  <!-- Pätička -->
+  <footer class="app-footer">
+    <p>© 2027 {{ festival.name }}</p>
+    <p>15. – 17. júla 2027</p>
+  </footer>
+</template>
+
+<style scoped>
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+</style>
