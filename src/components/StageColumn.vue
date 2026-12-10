@@ -1,5 +1,6 @@
 <script setup>
 import TimeSlot from './TimeSlot.vue'
+import { toMinutes } from '@/utils/time'
 
 const props = defineProps({
   stage: { type: Object, required: true },
@@ -9,12 +10,6 @@ const props = defineProps({
   height: { type: Number, required: true },
   favoriteIds: { type: Array, default: () => [] },
 })
-
-// Čas "HH:MM" na minúty, časy po polnoci idú na koniec dňa
-function toMinutes(time) {
-  const [h, m] = time.split(':').map(Number)
-  return (h < 12 ? h + 24 : h) * 60 + m
-}
 
 function slotTop(artist) {
   return (toMinutes(artist.start) - props.startMinutes) * props.pxPerMinute

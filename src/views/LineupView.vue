@@ -17,16 +17,7 @@ const dayOptions = computed(() => festival.days.map((d) => ({ value: d.id, text:
 const stageOptions = computed(() => festival.stages.map((s) => ({ value: s.id, text: s.name })))
 const genreOptions = computed(() => festival.genres.map((g) => ({ value: g, text: g })))
 
-const dayOrder = computed(() => festival.days.map((d) => d.id))
-
-// Zoradenie podľa dňa a času
-const sortedArtists = computed(() =>
-  [...filters.filteredArtists].sort(
-    (a, b) =>
-      dayOrder.value.indexOf(a.day) - dayOrder.value.indexOf(b.day) ||
-      a.start.localeCompare(b.start),
-  ),
-)
+const sortedArtists = computed(() => festival.sortArtists(filters.filteredArtists))
 </script>
 
 <template>

@@ -21,13 +21,7 @@ const selected = computed(() => places.find((p) => p.id === selectedId.value))
 
 // Interpreti na vybranej stage
 const stageArtists = computed(() =>
-  festival.artists
-    .filter((a) => a.stage === selectedId.value)
-    .sort(
-      (a, b) =>
-        festival.days.findIndex((d) => d.id === a.day) -
-          festival.days.findIndex((d) => d.id === b.day) || a.start.localeCompare(b.start),
-    ),
+  festival.sortArtists(festival.artists.filter((a) => a.stage === selectedId.value)),
 )
 </script>
 

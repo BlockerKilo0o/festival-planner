@@ -1,14 +1,9 @@
 import { ref, computed, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { useFestivalStore } from './festival'
+import { toMinutes } from '@/utils/time'
 
 const STORAGE_KEY = 'vlna-fest-favorites'
-
-// Čas "HH:MM" na minúty
-function toMinutes(time) {
-  const [h, m] = time.split(':').map(Number)
-  return (h < 12 ? h + 24 : h) * 60 + m
-}
 
 // Načítanie z localStorage
 function load() {

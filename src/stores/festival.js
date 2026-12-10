@@ -1,6 +1,7 @@
 import { ref, computed } from 'vue'
 import { defineStore } from 'pinia'
 import data from '@/data/festival.json'
+import { toMinutes } from '@/utils/time'
 
 export const useFestivalStore = defineStore('festival', () => {
   // State
@@ -26,5 +27,14 @@ export const useFestivalStore = defineStore('festival', () => {
     return stages.value.find((s) => s.id === id)
   }
 
-  return { name, start, days, stages, artists, genres, getArtist, getDay, getStage }
+  // Zoradenie podľa dňa a času
+  function sortArtists(list) {
+    const order = days.value.map((d) => d.id)
+    return [...list].sort(
+      (a, b) =>
+        order.indexOf(a.day) - order.indexOf(b.day) || toMinutes(a.start) - toMinutes(b.start),
+    )
+  }
+
+  return { name, start, days, stages, artists, genres, getArtist, getDay, getStage, sortArtists }
 })

@@ -14,9 +14,7 @@ const byDay = computed(() =>
   festival.days
     .map((day) => ({
       ...day,
-      artists: schedule.favoriteArtists
-        .filter((a) => a.day === day.id)
-        .sort((a, b) => a.start.localeCompare(b.start)),
+      artists: festival.sortArtists(schedule.favoriteArtists.filter((a) => a.day === day.id)),
     }))
     .filter((day) => day.artists.length),
 )
