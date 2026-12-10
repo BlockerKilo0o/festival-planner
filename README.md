@@ -1,21 +1,17 @@
-# Festival Planner
+# Festivalový plánovač
 
-Plánovač programu hudobných festivalov.
+Plánovač programu hudobného festivalu Horizont Open Air.
 
 Stránka: https://blockerkilo0o.github.io/festival-planner/
 
 ## Funkcie
 
-- vlastné festivaly – pridanie, úprava a zmazanie
-- stage a interpreti s časmi vystúpení
 - lineup s filtrami podľa dňa, stage a žánru
-- rozvrh všetkých stage pre každý deň
+- detail každého interpreta
 - vlastný program s upozornením na prekrývajúce sa koncerty
-- odpočet do začiatku festivalu a mapa areálu (ukážkový festival)
+- mapa areálu
 - svetlý a tmavý režim
-- údaje sa ukladajú v prehliadači (localStorage)
-
-Pri prvom otvorení je pripravený ukážkový festival Horizont Open Air.
+- program sa ukladá v prehliadači (localStorage)
 
 ## Technológie
 
