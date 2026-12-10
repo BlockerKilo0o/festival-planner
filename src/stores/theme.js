@@ -1,7 +1,7 @@
 import { ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
-const STORAGE_KEY = 'vlna-fest-theme'
+const STORAGE_KEY = 'festival-planner-theme'
 
 // Načítanie uloženej témy
 function load() {

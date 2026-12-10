@@ -1,5 +1,5 @@
 {
-  "name": "Vlna Fest",
+  "name": "Horizont Open Air",
   "start": "2027-07-15T16:00:00",
   "days": [
     {
@@ -34,19 +34,19 @@
   ],
   "artists": [
     {
-      "id": "biele-vrany",
-      "name": "Biele vrany",
+      "id": "paper-moons",
+      "name": "Paper Moons",
       "genre": "Pop",
       "country": "SK",
       "day": "thu",
       "stage": "main",
       "start": "17:00",
       "end": "18:00",
-      "description": "Svieži pop s chytľavými melódiami na úvod festivalu."
+      "description": "Svieži gitarový pop s chytľavými refrénmi."
     },
     {
-      "id": "echo-z-pivnice",
-      "name": "Echo z pivnice",
+      "id": "rezave-klice",
+      "name": "Rezavé klíče",
       "genre": "Rock",
       "country": "CZ",
       "day": "thu",
@@ -56,19 +56,19 @@
       "description": "Surový garážový rock z pražských klubov."
     },
     {
-      "id": "neonove-more",
-      "name": "Neónové more",
+      "id": "ladove-kvety",
+      "name": "Ľadové kvety",
       "genre": "Indie",
       "country": "SK",
       "day": "thu",
       "stage": "main",
       "start": "20:00",
       "end": "21:15",
-      "description": "Gitarový indie pop s melancholickými textami a veľkými refrénmi."
+      "description": "Melancholický indie pop s veľkými refrénmi."
     },
     {
-      "id": "polnocny-expres",
-      "name": "Polnočný expres",
+      "id": "copper-fox",
+      "name": "Copper Fox",
       "genre": "Rock",
       "country": "CZ",
       "day": "thu",
@@ -78,8 +78,8 @@
       "description": "Energický rock, ktorý sa najlepšie počúva čo najbližšie pri pódiu."
     },
     {
-      "id": "ranna-rosa",
-      "name": "Ranná rosa",
+      "id": "hollow-pines",
+      "name": "Hollow Pines",
       "genre": "Folk",
       "country": "SK",
       "day": "thu",
@@ -89,8 +89,8 @@
       "description": "Viachlasný spev a akustické gitary."
     },
     {
-      "id": "lisaj",
-      "name": "Lišaj",
+      "id": "bosa",
+      "name": "Bosá",
       "genre": "Folk",
       "country": "SK",
       "day": "thu",
@@ -100,8 +100,8 @@
       "description": "Akustický folk s husľami a príbehmi z hôr."
     },
     {
-      "id": "ticha-voda",
-      "name": "Tichá voda",
+      "id": "night-swim",
+      "name": "Night Swim",
       "genre": "Elektronika",
       "country": "SK",
       "day": "thu",
@@ -111,8 +111,8 @@
       "description": "Pokojná elektronika pod korunami stromov."
     },
     {
-      "id": "pixel-duo",
-      "name": "Pixel Duo",
+      "id": "pixel-hearts",
+      "name": "Pixel Hearts",
       "genre": "Elektronika",
       "country": "PL",
       "day": "thu",
@@ -122,8 +122,8 @@
       "description": "Hravá elektronika s 8-bitovými zvukmi."
     },
     {
-      "id": "drevene-srdce",
-      "name": "Drevené srdce",
+      "id": "glass-harbor",
+      "name": "Glass Harbor",
       "genre": "Indie",
       "country": "HU",
       "day": "thu",
@@ -133,19 +133,19 @@
       "description": "Snový indie rock s výrazným basom."
     },
     {
-      "id": "nocna-linka",
-      "name": "Nočná linka",
+      "id": "afterglow-club",
+      "name": "Afterglow Club",
       "genre": "Elektronika",
       "country": "SK",
       "day": "thu",
       "stage": "tent",
       "start": "23:30",
       "end": "01:00",
-      "description": "House a disco až do noci."
+      "description": "House a disco až do neskorej noci."
     },
     {
-      "id": "slnecne-hodiny",
-      "name": "Slnečné hodiny",
+      "id": "saltwater-kids",
+      "name": "Saltwater Kids",
       "genre": "Pop",
       "country": "SK",
       "day": "fri",
@@ -155,8 +155,8 @@
       "description": "Letný pop, pri ktorom sa nedá stáť na mieste."
     },
     {
-      "id": "papierove-lode",
-      "name": "Papierové lode",
+      "id": "tichy-pristav",
+      "name": "Tichý přístav",
       "genre": "Indie",
       "country": "CZ",
       "day": "fri",
@@ -166,8 +166,8 @@
       "description": "Jemný indie pop s husľami a klavírom."
     },
     {
-      "id": "zlate-ruky",
-      "name": "Zlaté ruky",
+      "id": "kapitan-beton",
+      "name": "Kapitán Betón",
       "genre": "Hip-hop",
       "country": "SK",
       "day": "fri",
@@ -177,8 +177,8 @@
       "description": "Hip-hop so živou kapelou a dychovou sekciou."
     },
     {
-      "id": "severny-vietor",
-      "name": "Severný vietor",
+      "id": "northbound",
+      "name": "Northbound",
       "genre": "Rock",
       "country": "SK",
       "day": "fri",
@@ -188,8 +188,8 @@
       "description": "Piatkový headliner s veľkou svetelnou show."
     },
     {
-      "id": "matovy-caj",
-      "name": "Mätový čaj",
+      "id": "drevena-lavicka",
+      "name": "Drevená lavička",
       "genre": "Folk",
       "country": "SK",
       "day": "fri",
@@ -199,8 +199,8 @@
       "description": "Folk so štipkou jazzu a humoru."
     },
     {
-      "id": "hlboky-les",
-      "name": "Hlboký les",
+      "id": "modra-hora",
+      "name": "Modrá hora",
       "genre": "Folk",
       "country": "CZ",
       "day": "fri",
@@ -210,19 +210,19 @@
       "description": "Tajomný folk s cimbalom."
     },
     {
-      "id": "svetlusky",
-      "name": "Svetlušky",
+      "id": "low-tides",
+      "name": "Low Tides",
       "genre": "Indie",
       "country": "SK",
       "day": "fri",
       "stage": "forest",
       "start": "21:30",
       "end": "22:30",
-      "description": "Gitarový indie s ženskými vokálmi."
+      "description": "Gitarový indie so ženskými vokálmi."
     },
     {
-      "id": "basova-dielna",
-      "name": "Basová dielňa",
+      "id": "basovy-dvor",
+      "name": "Basový dvor",
       "genre": "Hip-hop",
       "country": "SK",
       "day": "fri",
@@ -232,8 +232,8 @@
       "description": "Mladí producenti a ťažké basy."
     },
     {
-      "id": "rymy-z-ulice",
-      "name": "Rýmy z ulice",
+      "id": "sidliste-47",
+      "name": "Sídliště 47",
       "genre": "Hip-hop",
       "country": "CZ",
       "day": "fri",
@@ -243,8 +243,8 @@
       "description": "Klasický boom bap s ostrými textami."
     },
     {
-      "id": "kovova-luna",
-      "name": "Kovová Luna",
+      "id": "velvet-static",
+      "name": "Velvet Static",
       "genre": "Elektronika",
       "country": "PL",
       "day": "fri",
@@ -254,8 +254,8 @@
       "description": "Temné techno a hypnotické vizuály do skorého rána."
     },
     {
-      "id": "modry-balon",
-      "name": "Modrý balón",
+      "id": "sunday-bloom",
+      "name": "Sunday Bloom",
       "genre": "Pop",
       "country": "SK",
       "day": "sat",
@@ -265,8 +265,8 @@
       "description": "Pop pre celú rodinu na sobotné popoludnie."
     },
     {
-      "id": "horuce-leto",
-      "name": "Horúce leto",
+      "id": "malinova",
+      "name": "Malinová",
       "genre": "Pop",
       "country": "CZ",
       "day": "sat",
@@ -276,8 +276,8 @@
       "description": "Tanečný pop s dychovou sekciou."
     },
     {
-      "id": "strieborny-prach",
-      "name": "Strieborný prach",
+      "id": "midnight-tram",
+      "name": "Midnight Tram",
       "genre": "Indie",
       "country": "PL",
       "day": "sat",
@@ -287,19 +287,19 @@
       "description": "Atmosférický indie s gitarovými plochami."
     },
     {
-      "id": "bratia-vetra",
-      "name": "Bratia vetra",
+      "id": "the-wild-coast",
+      "name": "The Wild Coast",
       "genre": "Rock",
       "country": "SK",
       "day": "sat",
       "stage": "main",
       "start": "21:30",
       "end": "23:00",
-      "description": "Headliner sobotného večera a dve hodiny klasického rocku."
+      "description": "Headliner sobotného večera a poriadna dávka rocku."
     },
     {
-      "id": "ozvena",
-      "name": "Ozvena",
+      "id": "ozvena-hor",
+      "name": "Ozvena hôr",
       "genre": "Folk",
       "country": "SK",
       "day": "sat",
@@ -309,8 +309,8 @@
       "description": "Folk inšpirovaný ľudovými piesňami."
     },
     {
-      "id": "mlha",
-      "name": "Mlha",
+      "id": "mlzna",
+      "name": "Mlžná",
       "genre": "Elektronika",
       "country": "CZ",
       "day": "sat",
@@ -320,8 +320,8 @@
       "description": "Ambientná elektronika pri západe slnka."
     },
     {
-      "id": "polarna-ziara",
-      "name": "Polárna žiara",
+      "id": "aurora-lane",
+      "name": "Aurora Lane",
       "genre": "Elektronika",
       "country": "AT",
       "day": "sat",
@@ -331,8 +331,8 @@
       "description": "Melodické techno a vizuály na plátne medzi stromami."
     },
     {
-      "id": "garazova-kapela",
-      "name": "Garážová kapela",
+      "id": "druhy-pokus",
+      "name": "Druhý pokus",
       "genre": "Rock",
       "country": "SK",
       "day": "sat",
@@ -342,8 +342,8 @@
       "description": "Víťazi súťaže mladých kapiel."
     },
     {
-      "id": "beatbox-brigada",
-      "name": "Beatbox Brigáda",
+      "id": "hlasivky",
+      "name": "Hlasivky",
       "genre": "Hip-hop",
       "country": "SK",
       "day": "sat",
@@ -353,8 +353,8 @@
       "description": "Celý koncert len pomocou hlasu a mikrofónu."
     },
     {
-      "id": "neon-rave",
-      "name": "Neón Rave",
+      "id": "neon-riot",
+      "name": "Neon Riot",
       "genre": "Elektronika",
       "country": "CZ",
       "day": "sat",

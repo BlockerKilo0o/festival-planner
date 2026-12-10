@@ -1,6 +1,6 @@
 # Festival Planner
 
-Plánovač programu hudobného festivalu Vlna Fest.
+Plánovač programu hudobného festivalu Horizont Open Air.
 
 **Stránka:** https://blockerkilo0o.github.io/festival-planner/
 

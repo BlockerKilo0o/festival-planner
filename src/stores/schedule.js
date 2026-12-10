@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 import { useFestivalStore } from './festival'
 import { toMinutes } from '@/utils/time'
 
-const STORAGE_KEY = 'vlna-fest-favorites'
+const STORAGE_KEY = 'festival-planner-favorites'
 
 // Načítanie z localStorage
 function load() {

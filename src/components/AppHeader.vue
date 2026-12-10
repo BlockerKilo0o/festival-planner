@@ -34,7 +34,7 @@ watch(
   <header class="app-header">
     <RouterLink to="/" class="logo">
       <span class="dot"></span>
-      Vlna Fest
+      Horizont Open Air
     </RouterLink>
 
     <!-- Navigácia -->
